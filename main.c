@@ -87,7 +87,7 @@ uint16_t voltage_to_temperature(const bsp_heater_temperature_hw_config_t *sensor
 uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, uint8_t kp)
 {
     // 0. If at or above setpoint, immediately return 0% duty cycle
-    if (current_temp >= setpoint - 5U) // 5°C for slow thermistor response time
+    if (current_temp >= setpoint)
     {
         return 0;
     }
@@ -98,14 +98,14 @@ uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, ui
     // 2. Multiply error by proportional gain
     uint32_t duty_cycle = kp * error / 100;
 
-    // 3. Clamp output strictly between 0% and 100%
-    if (duty_cycle > 100U)
+    // 3. Clamp output strictly between 10% and 90%
+    if (duty_cycle > 90U)
     {
-        duty_cycle = 100U;
+        duty_cycle = 90U;
     }
-    else if (duty_cycle < 0U)
+    else if (duty_cycle < 10U)
     {
-        duty_cycle = 0U;
+        duty_cycle = 10U;
     }
     else
     {
@@ -182,7 +182,7 @@ int main(void)
         //control_on_off(heater_temperature_c);
         heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, HEATER_TEMPERATURE, PROPORTIONAL_CONSTANT);
 
-        bsp_set_heater_duty_cycle(0U);
+        bsp_set_heater_duty_cycle(heater_duty_cycle);
 
         for (volatile uint32_t i = 0U; i < 100000U; i++) // 1s
         {

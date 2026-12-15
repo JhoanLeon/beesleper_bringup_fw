@@ -349,14 +349,12 @@ bool bsp_get_trigger_state(void)
 
 void bsp_turn_on_heater(void)
 {
-    PORTB.OUTSET = HEATER_PIN;
-    //bsp_set_heater_duty_cycle(100U);
+    bsp_set_heater_duty_cycle(100U);
 }
 
 void bsp_turn_off_heater(void)
 {
-    PORTB.OUTCLR = HEATER_PIN;
-    //bsp_set_heater_duty_cycle(0U);
+    bsp_set_heater_duty_cycle(0U);
 }
 
 void bsp_set_heater_duty_cycle(uint8_t duty_percent)
@@ -374,6 +372,18 @@ void bsp_set_heater_duty_cycle(uint8_t duty_percent)
 
     /* Update compare register buffer */
     TCA0.SINGLE.CMP0BUF = (uint16_t)compare_value;
+}
+
+void bsp_turn_off_pump(void)
+{
+    return; // ToDo
+}
+
+void bsp_set_pump(pump_direction_t direction, uint8_t duty_percent)
+{
+    (void)direction; // ToDo
+    (void)duty_percent;
+    return;
 }
 
 bsp_status_t bsp_request_battery_voltage_sensor_measurement(void)

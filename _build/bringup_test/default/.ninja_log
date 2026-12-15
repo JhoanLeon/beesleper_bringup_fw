@@ -32,3 +32,12 @@
 96	268	8190658553522780	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
 5	83	8190666178286952	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
 84	284	8190666179081520	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
+26	102	8190671784020216	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+20	122	8190671783960244	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o	e817a3bae16ec678
+122	320	8190671784975480	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
+15	81	8190672643161505	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+81	247	8190672643816617	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
+6	79	8190686487084961	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+80	249	8190686487816300	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
+5	72	8190690440821422	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+73	245	8190690441503518	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6

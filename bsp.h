@@ -31,6 +31,15 @@ typedef enum
     BSP_STATUS_TIMEOUT
 } bsp_status_t;
 
+/* Pump values */
+typedef enum
+{
+    PUMP_OFF = 0U,
+    PUMP_FORWARD,
+    PUMP_REVERSE
+
+} pump_direction_t;
+
 /* User LED values */
 typedef enum
 {
@@ -102,11 +111,10 @@ bool bsp_get_trigger_state(void);
 void bsp_turn_on_heater(void);
 void bsp_turn_off_heater(void);
 void bsp_set_heater_duty_cycle(uint8_t duty_percent);
-//void bsp_disable_heater_output(void);
 
 /* Pump */
-//void bsp_set_pump_output(pump_direction_t direction, uint8_t duty_percent);
-//void bsp_disable_pump_output(void);
+void bsp_turn_off_pump(void);
+void bsp_set_pump(pump_direction_t direction, uint8_t duty_percent);
 
 /* Sensors */
 /* Battery voltage sensor */
