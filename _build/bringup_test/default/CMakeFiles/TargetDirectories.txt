@@ -1,0 +1,4 @@
+C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir
+C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/bringup_test_default_image_w9sw2eeA.dir
+C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/edit_cache.dir
+C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/rebuild_cache.dir

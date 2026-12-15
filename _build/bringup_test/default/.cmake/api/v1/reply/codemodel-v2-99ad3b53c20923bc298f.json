@@ -1,0 +1,70 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-99a74fdd381cf5e91560.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "bringup_test_default_project",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "bringup_test_default_default_AVR_GCC_compile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bringup_test_default_default_AVR_GCC_compile-93cac44b90034507d78b.json",
+					"name" : "bringup_test_default_default_AVR_GCC_compile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bringup_test_default_image_w9sw2eeA::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bringup_test_default_image_w9sw2eeA-ce8d3d69ad90b31dcd6d.json",
+					"name" : "bringup_test_default_image_w9sw2eeA",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default",
+		"source" : "C:/Users/jhoan/Projects/bringup_test/cmake/bringup_test/default"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	}
+}

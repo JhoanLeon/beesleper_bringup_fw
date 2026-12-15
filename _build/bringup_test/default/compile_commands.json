@@ -1,0 +1,14 @@
+[
+{
+  "directory": "C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default",
+  "command": "C:\\Users\\jhoan\\.mplab\\app-finder\\apps\\avr-gcc\\v15.1.0\\avr8-gnu-toolchain-win32_x86_64\\bin\\avr-gcc.exe -D__ATtiny1614__ -Ddefault=default -IC:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/include -x c -fdiagnostics-color=always -g -gdwarf-2 -mmcu=attiny1614 -BC:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614 -x c -c -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -Wall -o CMakeFiles\\bringup_test_default_default_AVR_GCC_compile.dir\\C_\\Users\\jhoan\\Projects\\bringup_test\\bsp.c.o -c C:\\Users\\jhoan\\Projects\\bringup_test\\bsp.c",
+  "file": "C:/Users/jhoan/Projects/bringup_test/bsp.c",
+  "output": "C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o"
+},
+{
+  "directory": "C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default",
+  "command": "C:\\Users\\jhoan\\.mplab\\app-finder\\apps\\avr-gcc\\v15.1.0\\avr8-gnu-toolchain-win32_x86_64\\bin\\avr-gcc.exe -D__ATtiny1614__ -Ddefault=default -IC:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/include -x c -fdiagnostics-color=always -g -gdwarf-2 -mmcu=attiny1614 -BC:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614 -x c -c -funsigned-char -funsigned-bitfields -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -Wall -o CMakeFiles\\bringup_test_default_default_AVR_GCC_compile.dir\\C_\\Users\\jhoan\\Projects\\bringup_test\\main.c.o -c C:\\Users\\jhoan\\Projects\\bringup_test\\main.c",
+  "file": "C:/Users/jhoan/Projects/bringup_test/main.c",
+  "output": "C:/Users/jhoan/Projects/bringup_test/_build/bringup_test/default/CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o"
+}
+]
