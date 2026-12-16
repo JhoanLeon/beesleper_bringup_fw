@@ -17,7 +17,7 @@
 
 /* Private define ------------------------------------------------------------*/
 
-#define HEATER_TEMPERATURE 50U // °C
+#define HEATER_TEMPERATURE_SETPOINT 200U // setpoint °C
 
 #define PROPORTIONAL_CONSTANT 50U // 0-100
 
@@ -28,10 +28,13 @@
 /* Private variables ---------------------------------------------------------*/
 
 bool toggle = false;
+uint8_t led = 1;
 
 uint16_t heater_temperature_voltage_mv;
 
 uint16_t heater_temperature_c;
+
+uint16_t heater_temperature_setpoint_c = 180; // start in 180°C and go to 200°C
 
 bsp_status_t status;
 
@@ -66,7 +69,7 @@ uint16_t voltage_to_temperature(const bsp_heater_temperature_hw_config_t *sensor
 
     for (uint8_t i = 0; i < sensor_config->ntc_resistance_table_size - 1; i++)
     {
-        if ((sensor_config->ntc_resistance_table_ohms[i] >= ntc_resistor) && (ntc_resistor >= sensor_config->ntc_resistance_table_ohms[i+1]))
+        if ((sensor_config->ntc_resistance_table_ohms[i] >= ntc_resistor) && ((ntc_resistor >= sensor_config->ntc_resistance_table_ohms[i + 1U]) || (i == sensor_config->ntc_resistance_table_size - 2U)))
         {
             uint16_t init_temperature = (uint16_t)(0U + 5U * i); // table starts from 0°C
             temperature = (sensor_config->ntc_resistance_table_ohms[i] - ntc_resistor) * 5U;
@@ -75,7 +78,6 @@ uint16_t voltage_to_temperature(const bsp_heater_temperature_hw_config_t *sensor
             temperature = init_temperature + temperature;
             break;
         }
-        (void)i;
     }
 
     // assign values
@@ -103,9 +105,9 @@ uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, ui
     {
         duty_cycle = 90U;
     }
-    else if (duty_cycle < 10U)
+    else if (duty_cycle < 20U)
     {
-        duty_cycle = 10U;
+        duty_cycle = 20U;
     }
     else
     {
@@ -117,11 +119,11 @@ uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, ui
 
 void control_on_off(uint16_t current_temperature)
 {
-    if (current_temperature <= HEATER_TEMPERATURE - 2U) // 2U hysteresis
+    if (current_temperature <= HEATER_TEMPERATURE_SETPOINT - 2U) // 2U hysteresis
     {
         bsp_turn_on_heater();
     }
-    else if (current_temperature >= HEATER_TEMPERATURE + 2U)
+    else if (current_temperature >= HEATER_TEMPERATURE_SETPOINT + 2U)
     {
         bsp_turn_off_heater();
     }
@@ -156,9 +158,30 @@ int main(void)
 
     while (1)
     {
+        if (bsp_get_trigger_state())
+        {
+            if (led == 3)
+            {
+                led = 1;
+            }
+            else
+            {
+                led += 1;
+            }
+
+            if (heater_temperature_setpoint_c == 200)
+            {
+                heater_temperature_setpoint_c = 180;
+            }
+            else
+            {
+                heater_temperature_setpoint_c += 5;
+            }
+        }
+
         if (toggle)
         {
-            bsp_set_user_led(USER_LED_GREEN);
+            bsp_set_user_led(led);
             toggle = false;
         }
         else
@@ -180,7 +203,7 @@ int main(void)
         heater_temperature_c = voltage_to_temperature(sensor_config, heater_temperature_voltage_mv);
 
         //control_on_off(heater_temperature_c);
-        heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, HEATER_TEMPERATURE, PROPORTIONAL_CONSTANT);
+        heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
 
         bsp_set_heater_duty_cycle(heater_duty_cycle);
 
