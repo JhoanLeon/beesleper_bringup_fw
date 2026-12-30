@@ -30,17 +30,22 @@
 bool toggle = false;
 uint8_t led = 1;
 
-uint16_t heater_temperature_voltage_mv;
+bsp_status_t adc_status;
 
-uint16_t heater_temperature_c;
+uint16_t battery_voltage_voltage_mv;
 
-uint16_t heater_temperature_setpoint_c = 180; // start in 180°C and go to 200°C
-
-bsp_status_t status;
+uint16_t battery_temperature_voltage_mv;
 
 static const bsp_heater_temperature_hw_config_t *sensor_config;
 
+uint16_t heater_temperature_voltage_mv;
+uint16_t heater_temperature_c;
+
 uint8_t heater_duty_cycle;
+
+uint16_t heater_temperature_setpoint_c = 180; // start in 180°C and go to 200°C
+
+uint16_t heater_current_voltage_mv;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -190,22 +195,54 @@ int main(void)
             toggle = true;
         }
 
-        status = bsp_request_heater_temperature_sensor_measurement();
+        adc_status = bsp_request_battery_voltage_sensor_measurement();
 
-        if (status == BSP_STATUS_OK)
+        if (adc_status == BSP_STATUS_OK)
         {
             do
             {
-                status = bsp_get_heater_temperature_sensor_measurement(&heater_temperature_voltage_mv);
-            } while (status != BSP_STATUS_OK);
+                adc_status = bsp_get_battery_voltage_sensor_measurement(&battery_voltage_voltage_mv);
+            } while (adc_status != BSP_STATUS_OK);
+        }
+
+        adc_status = bsp_request_battery_temperature_sensor_measurement();
+
+        if (adc_status == BSP_STATUS_OK)
+        {
+            do
+            {
+                adc_status = bsp_get_battery_temperature_sensor_measurement(&battery_temperature_voltage_mv);
+            } while (adc_status != BSP_STATUS_OK);
+        }
+
+        adc_status = bsp_request_heater_temperature_sensor_measurement();
+
+        if (adc_status == BSP_STATUS_OK)
+        {
+            do
+            {
+                adc_status = bsp_get_heater_temperature_sensor_measurement(&heater_temperature_voltage_mv);
+            } while (adc_status != BSP_STATUS_OK);
+        }
+
+        adc_status = bsp_request_heater_current_sensor_measurement();
+
+        if (adc_status == BSP_STATUS_OK)
+        {
+            do
+            {
+                adc_status = bsp_get_heater_current_sensor_measurement(&heater_current_voltage_mv);
+            } while (adc_status != BSP_STATUS_OK);
         }
 
         heater_temperature_c = voltage_to_temperature(sensor_config, heater_temperature_voltage_mv);
 
         //control_on_off(heater_temperature_c);
-        heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
 
-        bsp_set_heater_duty_cycle(heater_duty_cycle);
+        heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
+        //bsp_set_heater_duty_cycle(heater_duty_cycle);
+        bsp_set_heater_duty_cycle(50U);
+        //bsp_turn_on_heater();
 
         for (volatile uint32_t i = 0U; i < 100000U; i++) // 1s
         {

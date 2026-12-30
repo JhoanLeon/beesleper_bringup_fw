@@ -388,24 +388,64 @@ void bsp_set_pump(pump_direction_t direction, uint8_t duty_percent)
 
 bsp_status_t bsp_request_battery_voltage_sensor_measurement(void)
 {
-    return BSP_STATUS_ERROR; // ToDo
+    return adc_start_conversion(ADC_CHANNEL_BATTERY_VOLTAGE);
 }
 
 bsp_status_t bsp_get_battery_voltage_sensor_measurement(uint16_t *voltage_mv)
 {
-    (void)voltage_mv;
-    return BSP_STATUS_ERROR; // ToDo
+    uint16_t adc_result;
+
+    if (voltage_mv == NULL)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_conversion_in_progress)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_is_conversion_complete())
+    {
+        return BSP_STATUS_PENDING;
+    }
+
+    adc_result = adc_get_conversion_result();
+
+    *voltage_mv = adc_convert_to_voltage_mv(adc_result);
+
+    return BSP_STATUS_OK;
 }
 
 bsp_status_t bsp_request_battery_temperature_sensor_measurement(void)
 {
-    return BSP_STATUS_ERROR; // ToDo
+    return adc_start_conversion(ADC_CHANNEL_BATTERY_TEMPERATURE);
 }
 
 bsp_status_t bsp_get_battery_temperature_sensor_measurement(uint16_t *voltage_mv)
 {
-    (void)voltage_mv;
-    return BSP_STATUS_ERROR; // ToDo
+    uint16_t adc_result;
+
+    if (voltage_mv == NULL)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_conversion_in_progress)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_is_conversion_complete())
+    {
+        return BSP_STATUS_PENDING;
+    }
+
+    adc_result = adc_get_conversion_result();
+
+    *voltage_mv = adc_convert_to_voltage_mv(adc_result);
+
+    return BSP_STATUS_OK;
 }
 
 bsp_status_t bsp_request_heater_temperature_sensor_measurement(void)
@@ -441,13 +481,33 @@ bsp_status_t bsp_get_heater_temperature_sensor_measurement(uint16_t *voltage_mv)
 
 bsp_status_t bsp_request_heater_current_sensor_measurement(void)
 {
-    return BSP_STATUS_ERROR; // ToDo
+    return adc_start_conversion(ADC_CHANNEL_HEATER_CURRENT);
 }
 
 bsp_status_t bsp_get_heater_current_sensor_measurement(uint16_t *voltage_mv)
 {
-    (void)voltage_mv;
-    return BSP_STATUS_ERROR; // ToDo
+    uint16_t adc_result;
+
+    if (voltage_mv == NULL)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_conversion_in_progress)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_is_conversion_complete())
+    {
+        return BSP_STATUS_PENDING;
+    }
+
+    adc_result = adc_get_conversion_result();
+
+    *voltage_mv = adc_convert_to_voltage_mv(adc_result);
+
+    return BSP_STATUS_OK;
 }
 
 const bsp_battery_voltage_hw_config_t *bsp_get_battery_voltage_hw_config(void)
