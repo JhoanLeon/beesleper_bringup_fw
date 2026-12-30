@@ -52,6 +52,22 @@
             "properties": {
                 "useOnDemandDebugStrategy": true
             }
+        },
+        {
+            "name": "default-debug_3",
+            "type": "debug",
+            "provider": "microchip.mplab-core-da:DebugPropertyGroup",
+            "properties": {
+                "useOnDemandDebugStrategy": true
+            }
+        },
+        {
+            "name": "default-debug_4",
+            "type": "debug",
+            "provider": "microchip.mplab-core-da:DebugPropertyGroup",
+            "properties": {
+                "useOnDemandDebugStrategy": true
+            }
         }
     ],
     "fileSets": [

@@ -47,6 +47,8 @@ uint16_t heater_temperature_setpoint_c = 180; // start in 180°C and go to 200°
 
 uint16_t heater_current_voltage_mv;
 
+uint32_t current_system_ticks = 0;
+
 /* Private function prototypes -----------------------------------------------*/
 
 uint16_t voltage_to_temperature(const bsp_heater_temperature_hw_config_t *sensor_config, uint16_t ntc_voltage_mv);
@@ -105,7 +107,7 @@ uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, ui
     // 2. Multiply error by proportional gain
     uint32_t duty_cycle = kp * error / 100;
 
-    // 3. Clamp output strictly between 10% and 90%
+    // 3. Clamp output strictly between 20% and 90%
     if (duty_cycle > 90U)
     {
         duty_cycle = 90U;
@@ -241,10 +243,12 @@ int main(void)
 
         heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
         //bsp_set_heater_duty_cycle(heater_duty_cycle);
-        bsp_set_heater_duty_cycle(10U);
+        bsp_set_heater_duty_cycle(50U);
         //bsp_turn_on_heater();
 
-        bsp_set_pump(PUMP_REVERSE, 100U);
+        bsp_set_pump(PUMP_FORWARD, 5U);
+
+        current_system_ticks = bsp_get_system_ticks();
 
         for (volatile uint32_t i = 0U; i < 100000U; i++) // 1s
         {

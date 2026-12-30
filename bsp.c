@@ -13,6 +13,7 @@
 #include "bsp.h"
 
 #include <avr/io.h>
+#include <avr/interrupt.h>
 #include <stddef.h>
 
 /* Private typedef -----------------------------------------------------------*/
@@ -28,6 +29,10 @@ typedef enum
 
 /* Private define ------------------------------------------------------------*/
 
+/* Main clock configuration */
+#define BSP_CLK_PER_HZ           (20000000UL) // core clock = peripheral clock
+
+/* GPIO definitions */
 #define LEDR_PIN (PIN1_bm)
 #define LEDG_PIN (PIN2_bm)
 #define LEDB_PIN (PIN3_bm)
@@ -49,8 +54,6 @@ typedef enum
 #define ADC_MAX_RESULT              (1023U) // 10-bit resolution
 
 /* PWM configuration */
-#define BSP_CLK_PER_HZ                 (3333333UL) // clock core 20MHz divide by 6
-
 #define TCA_PWM_FREQUENCY_HZ           (100UL)
 #define TCA_PWM_PRESCALER              (64UL)
 
@@ -88,6 +91,8 @@ static const uint16_t ntc_10k_3950K_resistance_table_ohms[41] = { // table from 
 
 /* Private variables ---------------------------------------------------------*/
 
+static volatile system_ticks_t system_ticks = 0U;
+
 static bsp_battery_voltage_hw_config_t battery_voltage_sensor =
 {
     .divider_top_resistance_ohms = 10000U,
@@ -122,6 +127,9 @@ static bool adc_conversion_in_progress = false;
 
 /* Private function prototypes -----------------------------------------------*/
 
+/* Clock */
+static void clock_init(void);
+
 /* GPIO */
 static void gpio_init(void);
 
@@ -134,7 +142,9 @@ static uint16_t adc_convert_to_voltage_mv(uint16_t adc_result);
 
 /* Timer */
 static void timer_init(void);
-static void timer_config(void);
+
+/* RTC */
+static void rtc_init(void);
 
 /* Private functions ---------------------------------------------------------*/
 
@@ -142,6 +152,22 @@ static void timer_config(void);
   * @brief  function description   
   * @retval return value
   */
+static void clock_init(void)
+{
+    // Assuming default after reset clock config: FUSES.OSCCFG = FREQSEL_20MHZ_gc
+
+    /* Select the internal 20/16 MHz oscillator */
+    _PROTECTED_WRITE(CLKCTRL.MCLKCTRLA, CLKCTRL_CLKSEL_OSC20M_gc);
+
+    /* Wait for the clock source switch to complete */
+    while ((CLKCTRL.MCLKSTATUS & CLKCTRL_SOSC_bm) != 0U)
+    {
+    }
+
+    /* Disable the main clock prescaler: CLK_CPU = CLK_PER = 20/16 MHz */
+    _PROTECTED_WRITE(CLKCTRL.MCLKCTRLB, 0U);
+}
+
 static void gpio_init(void)
 {
     // Configure User LED outputs
@@ -187,7 +213,7 @@ static void adc_init(void)
 {
     /* Configure ADC clock, reference and sampling capacitance */
     ADC1.CTRLC = ADC_REFSEL_VDDREF_gc
-               | ADC_PRESC_DIV2_gc
+               | ADC_PRESC_DIV16_gc // CLK_PER / 16 = 1.25MHz (if CLK_PER = 20MHz)
                | ADC_SAMPCAP_bm;
 
     /* Configure single-sample accumulation */
@@ -259,9 +285,14 @@ static uint16_t adc_convert_to_voltage_mv(uint16_t adc_result)
     return (uint16_t)voltage_mv;
 }
 
-static void timer_config(void)
+static void timer_init(void)
 {
-    /* Configure TCA0 in single-slope PWM mode */
+    /* Ensure timer is disabled during configuration */
+    TCA0.SINGLE.CTRLA = 0U;
+
+    /* Assuming HEATER and PUMP pins already configured as outputs */
+
+    /* Configure timer TCA0 in single-slope PWM mode */
     TCA0.SINGLE.CTRLB = TCA_SINGLE_WGMODE_SINGLESLOPE_gc
                       | TCA_SINGLE_CMP0EN_bm
                       | TCA_SINGLE_CMP1EN_bm
@@ -280,25 +311,77 @@ static void timer_config(void)
 
     /* Disable all TCA interrupts */
     TCA0.SINGLE.INTCTRL = 0U;
-}
-
-static void timer_init(void)
-{
-    /* Ensure timer is disabled during configuration */
-    TCA0.SINGLE.CTRLA = 0U;
-
-    /* Assuming HEATER output already configured as output */
-
-    /* Configure timer */
-    timer_config();
 
     /* Start TCA0 with prescaler DIV64 */
-    TCA0.SINGLE.CTRLA = TCA_SINGLE_CLKSEL_DIV64_gc
+    TCA0.SINGLE.CTRLA = TCA_SINGLE_CLKSEL_DIV64_gc // CLK_PER / 64
                       | TCA_SINGLE_ENABLE_bm;
 }
 
-void bsp_init()
+static void rtc_init(void)
 {
+    /* Wait for any previous RTC synchronization to finish */
+    while (RTC.STATUS != 0U)
+    {
+    }
+
+    while (RTC.PITSTATUS != 0U)
+    {
+    }
+
+    /* Disable RTC counter and PIT */
+    RTC.CTRLA = 0U;
+    RTC.PITINTCTRL = 0U;
+    RTC.PITCTRLA = 0U;
+
+    /* Wait for synchronization */
+    while (RTC.STATUS != 0U)
+    {
+    }
+
+    while (RTC.PITSTATUS != 0U)
+    {
+    }
+
+    /* Select internal 32.768 kHz oscillator */
+    RTC.CLKSEL = RTC_CLKSEL_INT32K_gc;
+
+    /* Clear any pending PIT interrupt flag */
+    RTC.PITINTFLAGS = RTC_PI_bm;
+
+    /* Initialize system tick counter */
+    system_ticks = 0U;
+
+    /* Enable PIT interrupt */
+    RTC.PITINTCTRL = RTC_PI_bm;
+
+    /* Configure PIT for 32 RTC clock cycles and enable it */
+    RTC.PITCTRLA = RTC_PERIOD_CYC32_gc | RTC_PITEN_bm;
+
+    /* Wait for synchronization to finish */
+    while (RTC.PITSTATUS != 0U)
+    {
+    }
+}
+
+ISR(RTC_PIT_vect)
+{
+    system_ticks++;
+
+    /* Clear PIT interrupt flag */
+    RTC.PITINTFLAGS = RTC_PI_bm;
+}
+
+void bsp_init(void)
+{
+    /* Disable global interrupts during initialization */
+    cli();
+
+    /* Initialize system tick counter */
+    system_ticks = 0U;
+
+    /* Configure MCU clock */
+    clock_init();
+
     /* Initialize GPIO */
     gpio_init();
 
@@ -308,12 +391,30 @@ void bsp_init()
     /* Initialize PWM timer */
     timer_init();
 
-    // Initialize other peripherals
+    /* Initialize system timebase */
+    rtc_init();
+
+    /* Enable global interrupts */
+    sei();
 }
 
 system_ticks_t bsp_get_system_ticks(void)
 {
-    return 0U; // ToDo
+    system_ticks_t ticks;
+    uint8_t interrupt_state;
+
+    /* Preserve current interrupt state */
+    interrupt_state = SREG;
+
+    /* Protect 32-bit read on 8-bit MCU */
+    cli();
+
+    ticks = system_ticks;
+
+    /* Restore previous interrupt state */
+    SREG = interrupt_state;
+
+    return ticks;
 }
 
 void bsp_set_user_led(user_led_color_t color)
