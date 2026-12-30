@@ -3,20 +3,20 @@ default.elf:     file format elf32-avr
 
 Sections:
 Idx Name                     Size      VMA       LMA       File off  Algn  Flags
-  0 .data                    0000000c  00803800  00000864  00000918  2**0  CONTENTS, ALLOC, LOAD, DATA
-  1 .text                    00000812  00000000  00000000  000000b4  2**1  CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .rodata                  00000052  00008812  00000812  000008c6  2**0  CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .bss                     00000010  0080380c  0080380c  00000924  2**0  ALLOC
-  4 .comment                 0000002f  00000000  00000000  00000924  2**0  CONTENTS, READONLY
-  5 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000954  2**2  CONTENTS, READONLY, OCTETS
-  6 .debug_aranges           00000100  00000000  00000000  00000994  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
-  7 .debug_info              0000536c  00000000  00000000  00000a94  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
-  8 .debug_abbrev            00001fe2  00000000  00000000  00005e00  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
-  9 .debug_line              000016c7  00000000  00000000  00007de2  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
- 10 .debug_frame             00000240  00000000  00000000  000094ac  2**2  CONTENTS, READONLY, DEBUGGING, OCTETS
- 11 .debug_str               00006739  00000000  00000000  000096ec  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
- 12 .debug_loc               00000ba5  00000000  00000000  0000fe25  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_ranges            00000100  00000000  00000000  000109ca  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+  0 .data                    0000000c  00803800  000008c2  00000976  2**0  CONTENTS, ALLOC, LOAD, DATA
+  1 .text                    00000870  00000000  00000000  000000b4  2**1  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata                  00000052  00008870  00000870  00000924  2**0  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .bss                     00000010  0080380c  0080380c  00000982  2**0  ALLOC
+  4 .comment                 0000002f  00000000  00000000  00000982  2**0  CONTENTS, READONLY
+  5 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  000009b4  2**2  CONTENTS, READONLY, OCTETS
+  6 .debug_aranges           00000100  00000000  00000000  000009f4  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_info              0000543b  00000000  00000000  00000af4  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_abbrev            00001fd9  00000000  00000000  00005f2f  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_line              000017da  00000000  00000000  00007f08  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_frame             00000248  00000000  00000000  000096e4  2**2  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .debug_str               00006739  00000000  00000000  0000992c  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 12 .debug_loc               00000c4f  00000000  00000000  00010065  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_ranges            00000100  00000000  00000000  00010cb4  2**0  CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
 
@@ -114,7 +114,7 @@ __trampolines_start():
 
 0000008e <.Loc.3>:
 .Loc.3():
-  8e:	e4 e6       	ldi	r30, 0x64	; 100
+  8e:	e2 ec       	ldi	r30, 0xC2	; 194
 
 00000090 <.Loc.4>:
 .Loc.4():
@@ -179,9 +179,9 @@ L0^A():
 000000ae <L0^A>:
 L0^A():
 ../../../../crt1/gcrt1.S:314
-  ae:	0e 94 8a 02 	call	0x514	; 0x514 <main>
+  ae:	0e 94 b5 02 	call	0x56a	; 0x56a <main>
 ../../../../crt1/gcrt1.S:315
-  b2:	0c 94 07 04 	jmp	0x80e	; 0x80e <_exit>
+  b2:	0c 94 36 04 	jmp	0x86c	; 0x86c <_exit>
 
 000000b6 <__bad_interrupt>:
 __vector_22():
@@ -420,7 +420,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:202
 
 00000140 <.LBB14>:
 timer_init():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:286
+C:/Users/jhoan/Projects/bringup_test/bsp.c:288
 }
 
 static void timer_init(void)
@@ -435,11 +435,11 @@ static void timer_init(void)
 timer_config():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:265
     TCA0.SINGLE.CTRLB = TCA_SINGLE_WGMODE_SINGLESLOPE_gc
- 146:	83 e1       	ldi	r24, 0x13	; 19
+ 146:	83 e7       	ldi	r24, 0x73	; 115
  148:	81 83       	std	Z+1, r24	; 0x01
 
 0000014a <.Loc.84>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:269
+C:/Users/jhoan/Projects/bringup_test/bsp.c:271
     TCA0.SINGLE.PER = (uint16_t)TCA_PWM_PERIOD_VALUE;
  14a:	88 e0       	ldi	r24, 0x08	; 8
  14c:	92 e0       	ldi	r25, 0x02	; 2
@@ -447,37 +447,37 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:269
  150:	97 a3       	std	Z+39, r25	; 0x27
 
 00000152 <.Loc.86>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:272
+C:/Users/jhoan/Projects/bringup_test/bsp.c:274
     TCA0.SINGLE.CNT = 0U;
  152:	10 a2       	std	Z+32, r1	; 0x20
  154:	11 a2       	std	Z+33, r1	; 0x21
 
 00000156 <.Loc.88>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:275
+C:/Users/jhoan/Projects/bringup_test/bsp.c:277
     TCA0.SINGLE.CMP0 = 0U;
  156:	10 a6       	std	Z+40, r1	; 0x28
  158:	11 a6       	std	Z+41, r1	; 0x29
 
 0000015a <.Loc.90>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:276
+C:/Users/jhoan/Projects/bringup_test/bsp.c:278
     TCA0.SINGLE.CMP1 = 0U;
  15a:	12 a6       	std	Z+42, r1	; 0x2a
  15c:	13 a6       	std	Z+43, r1	; 0x2b
 
 0000015e <.Loc.92>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:277
+C:/Users/jhoan/Projects/bringup_test/bsp.c:279
     TCA0.SINGLE.CMP2 = 0U;
  15e:	14 a6       	std	Z+44, r1	; 0x2c
  160:	15 a6       	std	Z+45, r1	; 0x2d
 
 00000162 <.Loc.94>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:280
+C:/Users/jhoan/Projects/bringup_test/bsp.c:282
     TCA0.SINGLE.INTCTRL = 0U;
  162:	12 86       	std	Z+10, r1	; 0x0a
 
 00000164 <.LBE16>:
 timer_init():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:294
+C:/Users/jhoan/Projects/bringup_test/bsp.c:296
 
     /* Configure timer */
     timer_config();
@@ -489,7 +489,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:294
 
 00000168 <.LBE14>:
 bsp_init():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:310
+C:/Users/jhoan/Projects/bringup_test/bsp.c:312
 
     /* Initialize PWM timer */
     timer_init();
@@ -500,7 +500,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:310
 
 0000016a <bsp_set_user_led>:
 bsp_set_user_led():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:319
+C:/Users/jhoan/Projects/bringup_test/bsp.c:321
     return 0U; // ToDo
 }
 
@@ -511,7 +511,7 @@ void bsp_set_user_led(user_led_color_t color)
  16c:	69 f0       	breq	.+26     	; 0x188 <.L12>
 
 0000016e <.Loc.105>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:325
+C:/Users/jhoan/Projects/bringup_test/bsp.c:327
     {
         PORTA.OUTCLR = LEDG_PIN;
         PORTA.OUTCLR = LEDB_PIN;
@@ -522,7 +522,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:325
  170:	a1 f0       	breq	.+40     	; 0x19a <.L13>
 
 00000172 <.Loc.107>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:331
+C:/Users/jhoan/Projects/bringup_test/bsp.c:333
     {
         PORTA.OUTCLR = LEDR_PIN;
         PORTA.OUTCLR = LEDB_PIN;
@@ -533,7 +533,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:331
  174:	d1 f0       	breq	.+52     	; 0x1aa <.L14>
 
 00000176 <.Loc.109>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:339
+C:/Users/jhoan/Projects/bringup_test/bsp.c:341
         PORTA.OUTCLR = LEDG_PIN;
         PORTA.OUTSET = LEDB_PIN;
     }
@@ -548,25 +548,25 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:339
  17c:	86 83       	std	Z+6, r24	; 0x06
 
 0000017e <.Loc.112>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:340
+C:/Users/jhoan/Projects/bringup_test/bsp.c:342
         PORTA.OUTCLR = LEDG_PIN;
  17e:	84 e0       	ldi	r24, 0x04	; 4
  180:	86 83       	std	Z+6, r24	; 0x06
 
 00000182 <.Loc.114>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:341
+C:/Users/jhoan/Projects/bringup_test/bsp.c:343
         PORTA.OUTCLR = LEDB_PIN; 
  182:	88 e0       	ldi	r24, 0x08	; 8
  184:	86 83       	std	Z+6, r24	; 0x06
 
 00000186 <.Loc.116>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:343
+C:/Users/jhoan/Projects/bringup_test/bsp.c:345
     }
 }
  186:	08 95       	ret
 
 00000188 <.L12>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:321
+C:/Users/jhoan/Projects/bringup_test/bsp.c:323
         PORTA.OUTCLR = LEDG_PIN;
  188:	e0 e0       	ldi	r30, 0x00	; 0
  18a:	f4 e0       	ldi	r31, 0x04	; 4
@@ -576,27 +576,27 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:321
  18e:	86 83       	std	Z+6, r24	; 0x06
 
 00000190 <.Loc.120>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:322
+C:/Users/jhoan/Projects/bringup_test/bsp.c:324
         PORTA.OUTCLR = LEDB_PIN;
  190:	88 e0       	ldi	r24, 0x08	; 8
  192:	86 83       	std	Z+6, r24	; 0x06
 
 00000194 <.Loc.122>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:323
+C:/Users/jhoan/Projects/bringup_test/bsp.c:325
         PORTA.OUTSET = LEDR_PIN;
  194:	82 e0       	ldi	r24, 0x02	; 2
  196:	85 83       	std	Z+5, r24	; 0x05
  198:	08 95       	ret
 
 0000019a <.L13>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:327
+C:/Users/jhoan/Projects/bringup_test/bsp.c:329
         PORTA.OUTCLR = LEDR_PIN;
  19a:	e0 e0       	ldi	r30, 0x00	; 0
  19c:	f4 e0       	ldi	r31, 0x04	; 4
  19e:	86 83       	std	Z+6, r24	; 0x06
 
 000001a0 <.Loc.126>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:328
+C:/Users/jhoan/Projects/bringup_test/bsp.c:330
         PORTA.OUTCLR = LEDB_PIN;
  1a0:	88 e0       	ldi	r24, 0x08	; 8
 
@@ -604,14 +604,14 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:328
  1a2:	86 83       	std	Z+6, r24	; 0x06
 
 000001a4 <.LVL13>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:329
+C:/Users/jhoan/Projects/bringup_test/bsp.c:331
         PORTA.OUTSET = LEDG_PIN;
  1a4:	84 e0       	ldi	r24, 0x04	; 4
  1a6:	85 83       	std	Z+5, r24	; 0x05
  1a8:	08 95       	ret
 
 000001aa <.L14>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:333
+C:/Users/jhoan/Projects/bringup_test/bsp.c:335
         PORTA.OUTCLR = LEDR_PIN;
  1aa:	e0 e0       	ldi	r30, 0x00	; 0
  1ac:	f4 e0       	ldi	r31, 0x04	; 4
@@ -621,13 +621,13 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:333
  1b0:	86 83       	std	Z+6, r24	; 0x06
 
 000001b2 <.Loc.134>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:334
+C:/Users/jhoan/Projects/bringup_test/bsp.c:336
         PORTA.OUTCLR = LEDG_PIN;
  1b2:	84 e0       	ldi	r24, 0x04	; 4
  1b4:	86 83       	std	Z+6, r24	; 0x06
 
 000001b6 <.Loc.136>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:335
+C:/Users/jhoan/Projects/bringup_test/bsp.c:337
         PORTA.OUTSET = LEDB_PIN;
  1b6:	88 e0       	ldi	r24, 0x08	; 8
  1b8:	85 83       	std	Z+5, r24	; 0x05
@@ -635,15 +635,15 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:335
 
 000001bc <bsp_get_trigger_state>:
 bsp_get_trigger_state():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:347
+C:/Users/jhoan/Projects/bringup_test/bsp.c:349
 
 bool bsp_get_trigger_state(void)
 {
     return (PORTB.IN & TRIGGER_PIN) != 0U;
- 1bc:	80 91 28 04 	lds	r24, 0x0428	; 0x800428 <ntc_10k_3950K_resistance_table_ohms+0x7f7c16>
+ 1bc:	80 91 28 04 	lds	r24, 0x0428	; 0x800428 <ntc_10k_3950K_resistance_table_ohms+0x7f7bb8>
 
 000001c0 <.Loc.141>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:348
+C:/Users/jhoan/Projects/bringup_test/bsp.c:350
 }
  1c0:	83 fb       	bst	r24, 3
  1c2:	88 27       	eor	r24, r24
@@ -652,7 +652,7 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:348
 
 000001c8 <bsp_set_heater_duty_cycle>:
 bsp_set_heater_duty_cycle():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:365
+C:/Users/jhoan/Projects/bringup_test/bsp.c:367
 void bsp_set_heater_duty_cycle(uint8_t duty_percent)
 {
     uint32_t compare_value;
@@ -664,7 +664,7 @@ void bsp_set_heater_duty_cycle(uint8_t duty_percent)
  1cc:	84 e6       	ldi	r24, 0x64	; 100
 
 000001ce <.L19>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:371
+C:/Users/jhoan/Projects/bringup_test/bsp.c:373
     {
         duty_percent = TCA_PWM_MAX_DUTY_PERCENT;
     }
@@ -675,276 +675,253 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:371
  1d0:	30 e0       	ldi	r19, 0x00	; 0
  1d2:	a9 e0       	ldi	r26, 0x09	; 9
  1d4:	b2 e0       	ldi	r27, 0x02	; 2
- 1d6:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+ 1d6:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
 000001da <.Loc.169>:
  1da:	24 e6       	ldi	r18, 0x64	; 100
  1dc:	30 e0       	ldi	r19, 0x00	; 0
  1de:	40 e0       	ldi	r20, 0x00	; 0
  1e0:	50 e0       	ldi	r21, 0x00	; 0
- 1e2:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
+ 1e2:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
 
 000001e6 <.Loc.170>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:374
+C:/Users/jhoan/Projects/bringup_test/bsp.c:376
 
     /* Update compare register buffer */
     TCA0.SINGLE.CMP0BUF = (uint16_t)compare_value;
- 1e6:	20 93 38 0a 	sts	0x0A38, r18	; 0x800a38 <ntc_10k_3950K_resistance_table_ohms+0x7f8226>
- 1ea:	30 93 39 0a 	sts	0x0A39, r19	; 0x800a39 <ntc_10k_3950K_resistance_table_ohms+0x7f8227>
+ 1e6:	20 93 38 0a 	sts	0x0A38, r18	; 0x800a38 <ntc_10k_3950K_resistance_table_ohms+0x7f81c8>
+ 1ea:	30 93 39 0a 	sts	0x0A39, r19	; 0x800a39 <ntc_10k_3950K_resistance_table_ohms+0x7f81c9>
 
 000001ee <.Loc.171>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:375
+C:/Users/jhoan/Projects/bringup_test/bsp.c:377
 }
  1ee:	08 95       	ret
 
-000001f0 <bsp_request_battery_voltage_sensor_measurement>:
-bsp_request_battery_voltage_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:391
-    return;
+000001f0 <bsp_set_pump>:
+bsp_set_pump():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:385
+{
+    bsp_set_pump(PUMP_OFF, 0U);
 }
+
+void bsp_set_pump(pump_direction_t direction, uint8_t duty_percent)
+{
+ 1f0:	cf 93       	push	r28
+
+000001f2 <.LCFI0>:
+ 1f2:	c8 2f       	mov	r28, r24
+
+000001f4 <.LVL25>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:389
+    uint32_t compare_value;
+
+    /* Limit duty cycle to 100% */
+    if (duty_percent > TCA_PWM_MAX_DUTY_PERCENT)
+ 1f4:	65 36       	cpi	r22, 0x65	; 101
+ 1f6:	08 f0       	brcs	.+2      	; 0x1fa <.L22>
+ 1f8:	64 e6       	ldi	r22, 0x64	; 100
+
+000001fa <.L22>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:395
+    {
+        duty_percent = TCA_PWM_MAX_DUTY_PERCENT;
+    }
+
+    /* Calculate compare value */
+    compare_value = (TCA_PWM_PERIOD_TICKS * duty_percent) / 100U;
+ 1fa:	26 2f       	mov	r18, r22
+ 1fc:	30 e0       	ldi	r19, 0x00	; 0
+ 1fe:	a9 e0       	ldi	r26, 0x09	; 9
+ 200:	b2 e0       	ldi	r27, 0x02	; 2
+ 202:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
+
+00000206 <.Loc.193>:
+ 206:	24 e6       	ldi	r18, 0x64	; 100
+ 208:	30 e0       	ldi	r19, 0x00	; 0
+ 20a:	40 e0       	ldi	r20, 0x00	; 0
+ 20c:	50 e0       	ldi	r21, 0x00	; 0
+ 20e:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
+
+00000212 <.Loc.194>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:397
+
+    switch (direction)
+ 212:	c1 30       	cpi	r28, 0x01	; 1
+ 214:	49 f0       	breq	.+18     	; 0x228 <.L23>
+ 216:	c2 30       	cpi	r28, 0x02	; 2
+ 218:	79 f0       	breq	.+30     	; 0x238 <.L24>
+
+0000021a <.Loc.195>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:413
+            TCA0.SINGLE.CMP2BUF = (uint16_t)compare_value;
+            break;
+        }
+        default:
+        {
+            TCA0.SINGLE.CMP1BUF = 0U;
+ 21a:	e0 e0       	ldi	r30, 0x00	; 0
+ 21c:	fa e0       	ldi	r31, 0x0A	; 10
+ 21e:	12 ae       	std	Z+58, r1	; 0x3a
+ 220:	13 ae       	std	Z+59, r1	; 0x3b
+
+00000222 <.Loc.197>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:414
+            TCA0.SINGLE.CMP2BUF = 0U;
+ 222:	14 ae       	std	Z+60, r1	; 0x3c
+ 224:	15 ae       	std	Z+61, r1	; 0x3d
+
+00000226 <.Loc.199>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:418
+            break;
+        }
+    }
+}
+ 226:	06 c0       	rjmp	.+12     	; 0x234 <.L21>
+
+00000228 <.L23>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:401
+            TCA0.SINGLE.CMP1BUF = (uint16_t)compare_value;
+ 228:	e0 e0       	ldi	r30, 0x00	; 0
+ 22a:	fa e0       	ldi	r31, 0x0A	; 10
+ 22c:	22 af       	std	Z+58, r18	; 0x3a
+ 22e:	33 af       	std	Z+59, r19	; 0x3b
+
+00000230 <.Loc.203>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:402
+            TCA0.SINGLE.CMP2BUF = 0U;
+ 230:	14 ae       	std	Z+60, r1	; 0x3c
+ 232:	15 ae       	std	Z+61, r1	; 0x3d
+
+00000234 <.L21>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:418
+}
+ 234:	cf 91       	pop	r28
+ 236:	08 95       	ret
+
+00000238 <.L24>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:407
+            TCA0.SINGLE.CMP1BUF = 0U;
+ 238:	e0 e0       	ldi	r30, 0x00	; 0
+ 23a:	fa e0       	ldi	r31, 0x0A	; 10
+ 23c:	12 ae       	std	Z+58, r1	; 0x3a
+ 23e:	13 ae       	std	Z+59, r1	; 0x3b
+
+00000240 <.Loc.209>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:408
+            TCA0.SINGLE.CMP2BUF = (uint16_t)compare_value;
+ 240:	24 af       	std	Z+60, r18	; 0x3c
+ 242:	35 af       	std	Z+61, r19	; 0x3d
+
+00000244 <.Loc.211>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:409
+            break;
+ 244:	f7 cf       	rjmp	.-18     	; 0x234 <.L21>
+
+00000246 <bsp_request_battery_voltage_sensor_measurement>:
+bsp_request_battery_voltage_sensor_measurement():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:422
 
 bsp_status_t bsp_request_battery_voltage_sensor_measurement(void)
 {
     return adc_start_conversion(ADC_CHANNEL_BATTERY_VOLTAGE);
- 1f0:	80 e0       	ldi	r24, 0x00	; 0
- 1f2:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
+ 246:	80 e0       	ldi	r24, 0x00	; 0
+ 248:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
 
-000001f6 <.LVL23>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:392
+0000024c <.LVL27>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:423
 }
- 1f6:	08 95       	ret
+ 24c:	08 95       	ret
 
-000001f8 <bsp_get_battery_voltage_sensor_measurement>:
+0000024e <bsp_get_battery_voltage_sensor_measurement>:
 bsp_get_battery_voltage_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:395
+C:/Users/jhoan/Projects/bringup_test/bsp.c:426
 
 bsp_status_t bsp_get_battery_voltage_sensor_measurement(uint16_t *voltage_mv)
 {
- 1f8:	cf 93       	push	r28
+ 24e:	cf 93       	push	r28
 
-000001fa <.LCFI0>:
- 1fa:	df 93       	push	r29
+00000250 <.LCFI1>:
+ 250:	df 93       	push	r29
 
-000001fc <.LCFI1>:
- 1fc:	c8 2f       	mov	r28, r24
- 1fe:	d9 2f       	mov	r29, r25
+00000252 <.LCFI2>:
+ 252:	c8 2f       	mov	r28, r24
+ 254:	d9 2f       	mov	r29, r25
 
-00000200 <.Loc.186>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:398
-    uint16_t adc_result;
-
-    if (voltage_mv == NULL)
- 200:	20 97       	sbiw	r28, 0x00	; 0
- 202:	f1 f0       	breq	.+60     	; 0x240 <.L25>
-
-00000204 <.Loc.189>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:403
-    {
-        return BSP_STATUS_ERROR;
-    }
-
-    if (!adc_conversion_in_progress)
- 204:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
-
-00000208 <.LVL25>:
- 208:	81 15       	cp	r24, r1
- 20a:	e1 f0       	breq	.+56     	; 0x244 <.L26>
-
-0000020c <.LBB32>:
-adc_is_conversion_complete():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:238
-    return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
- 20c:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7e39>
-
-00000210 <.LBE32>:
-bsp_get_battery_voltage_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:408 (discriminator 1)
-    {
-        return BSP_STATUS_ERROR;
-    }
-
-    if (!adc_is_conversion_complete())
- 210:	80 ff       	sbrs	r24, 0
- 212:	1a c0       	rjmp	.+52     	; 0x248 <.L27>
-
-00000214 <.LBB34>:
-adc_get_conversion_result():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:246
-    result = ADC1.RES;
- 214:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3e>
- 218:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3f>
-
-0000021c <.LVL26>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:248
-    adc_conversion_in_progress = false;
- 21c:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
-
-00000220 <.LBB36>:
-adc_convert_to_voltage_mv():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:257
-    voltage_mv = ((uint32_t)adc_result * ADC_REFERENCE_VOLTAGE_MV) / ADC_MAX_RESULT;
- 220:	af ec       	ldi	r26, 0xCF	; 207
- 222:	b3 e1       	ldi	r27, 0x13	; 19
- 224:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
-
-00000228 <.Loc.212>:
- 228:	2f ef       	ldi	r18, 0xFF	; 255
- 22a:	33 e0       	ldi	r19, 0x03	; 3
- 22c:	40 e0       	ldi	r20, 0x00	; 0
- 22e:	50 e0       	ldi	r21, 0x00	; 0
-
-00000230 <.LVL28>:
- 230:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
-
-00000234 <.Loc.214>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:259
-    return (uint16_t)voltage_mv;
- 234:	28 83       	st	Y, r18
- 236:	39 83       	std	Y+1, r19	; 0x01
-
-00000238 <.LBE36>:
-bsp_get_battery_voltage_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:417
-
-    adc_result = adc_get_conversion_result();
-
-    *voltage_mv = adc_convert_to_voltage_mv(adc_result);
-
-    return BSP_STATUS_OK;
- 238:	80 e0       	ldi	r24, 0x00	; 0
-
-0000023a <.L23>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:418
-}
- 23a:	df 91       	pop	r29
- 23c:	cf 91       	pop	r28
- 23e:	08 95       	ret
-
-00000240 <.L25>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:400
-        return BSP_STATUS_ERROR;
- 240:	83 e0       	ldi	r24, 0x03	; 3
-
-00000242 <.LVL31>:
- 242:	fb cf       	rjmp	.-10     	; 0x23a <.L23>
-
-00000244 <.L26>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:405
-        return BSP_STATUS_ERROR;
- 244:	83 e0       	ldi	r24, 0x03	; 3
- 246:	f9 cf       	rjmp	.-14     	; 0x23a <.L23>
-
-00000248 <.L27>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:410
-        return BSP_STATUS_PENDING;
- 248:	82 e0       	ldi	r24, 0x02	; 2
- 24a:	f7 cf       	rjmp	.-18     	; 0x23a <.L23>
-
-0000024c <bsp_request_battery_temperature_sensor_measurement>:
-bsp_request_battery_temperature_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:422
-
-bsp_status_t bsp_request_battery_temperature_sensor_measurement(void)
-{
-    return adc_start_conversion(ADC_CHANNEL_BATTERY_TEMPERATURE);
- 24c:	81 e0       	ldi	r24, 0x01	; 1
- 24e:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
-
-00000252 <.LVL32>:
-C:/Users/jhoan/Projects/bringup_test/bsp.c:423
-}
- 252:	08 95       	ret
-
-00000254 <bsp_get_battery_temperature_sensor_measurement>:
-bsp_get_battery_temperature_sensor_measurement():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:426
-
-bsp_status_t bsp_get_battery_temperature_sensor_measurement(uint16_t *voltage_mv)
-{
- 254:	cf 93       	push	r28
-
-00000256 <.LCFI2>:
- 256:	df 93       	push	r29
-
-00000258 <.LCFI3>:
- 258:	c8 2f       	mov	r28, r24
- 25a:	d9 2f       	mov	r29, r25
-
-0000025c <.Loc.228>:
+00000256 <.Loc.218>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:429
     uint16_t adc_result;
 
     if (voltage_mv == NULL)
- 25c:	20 97       	sbiw	r28, 0x00	; 0
- 25e:	f1 f0       	breq	.+60     	; 0x29c <.L31>
+ 256:	20 97       	sbiw	r28, 0x00	; 0
+ 258:	f1 f0       	breq	.+60     	; 0x296 <.L31>
 
-00000260 <.Loc.231>:
+0000025a <.Loc.221>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:434
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_conversion_in_progress)
- 260:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
+ 25a:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
 
-00000264 <.LVL34>:
- 264:	81 15       	cp	r24, r1
- 266:	e1 f0       	breq	.+56     	; 0x2a0 <.L32>
+0000025e <.LVL29>:
+ 25e:	81 15       	cp	r24, r1
+ 260:	e1 f0       	breq	.+56     	; 0x29a <.L32>
 
-00000268 <.LBB44>:
+00000262 <.LBB36>:
 adc_is_conversion_complete():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:238
     return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
- 268:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7e39>
+ 262:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7ddb>
 
-0000026c <.LBE44>:
-bsp_get_battery_temperature_sensor_measurement():
+00000266 <.LBE36>:
+bsp_get_battery_voltage_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:439 (discriminator 1)
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_is_conversion_complete())
- 26c:	80 ff       	sbrs	r24, 0
- 26e:	1a c0       	rjmp	.+52     	; 0x2a4 <.L33>
+ 266:	80 ff       	sbrs	r24, 0
+ 268:	1a c0       	rjmp	.+52     	; 0x29e <.L33>
 
-00000270 <.LBB46>:
+0000026a <.LBB38>:
 adc_get_conversion_result():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:246
     result = ADC1.RES;
- 270:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3e>
- 274:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3f>
+ 26a:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7de0>
+ 26e:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7de1>
 
-00000278 <.LVL35>:
+00000272 <.LVL30>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:248
     adc_conversion_in_progress = false;
- 278:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
+ 272:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
 
-0000027c <.LBB48>:
+00000276 <.LBB40>:
 adc_convert_to_voltage_mv():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:257
     voltage_mv = ((uint32_t)adc_result * ADC_REFERENCE_VOLTAGE_MV) / ADC_MAX_RESULT;
- 27c:	af ec       	ldi	r26, 0xCF	; 207
- 27e:	b3 e1       	ldi	r27, 0x13	; 19
- 280:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+ 276:	af ec       	ldi	r26, 0xCF	; 207
+ 278:	b3 e1       	ldi	r27, 0x13	; 19
+ 27a:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
-00000284 <.Loc.254>:
- 284:	2f ef       	ldi	r18, 0xFF	; 255
- 286:	33 e0       	ldi	r19, 0x03	; 3
- 288:	40 e0       	ldi	r20, 0x00	; 0
- 28a:	50 e0       	ldi	r21, 0x00	; 0
+0000027e <.Loc.244>:
+ 27e:	2f ef       	ldi	r18, 0xFF	; 255
+ 280:	33 e0       	ldi	r19, 0x03	; 3
+ 282:	40 e0       	ldi	r20, 0x00	; 0
+ 284:	50 e0       	ldi	r21, 0x00	; 0
 
-0000028c <.LVL37>:
- 28c:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
+00000286 <.LVL32>:
+ 286:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
 
-00000290 <.Loc.256>:
+0000028a <.Loc.246>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:259
     return (uint16_t)voltage_mv;
- 290:	28 83       	st	Y, r18
- 292:	39 83       	std	Y+1, r19	; 0x01
+ 28a:	28 83       	st	Y, r18
+ 28c:	39 83       	std	Y+1, r19	; 0x01
 
-00000294 <.LBE48>:
-bsp_get_battery_temperature_sensor_measurement():
+0000028e <.LBE40>:
+bsp_get_battery_voltage_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:448
 
     adc_result = adc_get_conversion_result();
@@ -952,140 +929,140 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:448
     *voltage_mv = adc_convert_to_voltage_mv(adc_result);
 
     return BSP_STATUS_OK;
- 294:	80 e0       	ldi	r24, 0x00	; 0
+ 28e:	80 e0       	ldi	r24, 0x00	; 0
 
-00000296 <.L29>:
+00000290 <.L29>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:449
 }
- 296:	df 91       	pop	r29
- 298:	cf 91       	pop	r28
- 29a:	08 95       	ret
+ 290:	df 91       	pop	r29
+ 292:	cf 91       	pop	r28
+ 294:	08 95       	ret
 
-0000029c <.L31>:
+00000296 <.L31>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:431
         return BSP_STATUS_ERROR;
- 29c:	83 e0       	ldi	r24, 0x03	; 3
+ 296:	83 e0       	ldi	r24, 0x03	; 3
 
-0000029e <.LVL40>:
- 29e:	fb cf       	rjmp	.-10     	; 0x296 <.L29>
+00000298 <.LVL35>:
+ 298:	fb cf       	rjmp	.-10     	; 0x290 <.L29>
 
-000002a0 <.L32>:
+0000029a <.L32>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:436
         return BSP_STATUS_ERROR;
- 2a0:	83 e0       	ldi	r24, 0x03	; 3
- 2a2:	f9 cf       	rjmp	.-14     	; 0x296 <.L29>
+ 29a:	83 e0       	ldi	r24, 0x03	; 3
+ 29c:	f9 cf       	rjmp	.-14     	; 0x290 <.L29>
 
-000002a4 <.L33>:
+0000029e <.L33>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:441
         return BSP_STATUS_PENDING;
- 2a4:	82 e0       	ldi	r24, 0x02	; 2
- 2a6:	f7 cf       	rjmp	.-18     	; 0x296 <.L29>
+ 29e:	82 e0       	ldi	r24, 0x02	; 2
+ 2a0:	f7 cf       	rjmp	.-18     	; 0x290 <.L29>
 
-000002a8 <bsp_request_heater_temperature_sensor_measurement>:
-bsp_request_heater_temperature_sensor_measurement():
+000002a2 <bsp_request_battery_temperature_sensor_measurement>:
+bsp_request_battery_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:453
 
-bsp_status_t bsp_request_heater_temperature_sensor_measurement(void)
+bsp_status_t bsp_request_battery_temperature_sensor_measurement(void)
 {
-    return adc_start_conversion(ADC_CHANNEL_HEATER_TEMPERATURE);
- 2a8:	82 e0       	ldi	r24, 0x02	; 2
- 2aa:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
+    return adc_start_conversion(ADC_CHANNEL_BATTERY_TEMPERATURE);
+ 2a2:	81 e0       	ldi	r24, 0x01	; 1
+ 2a4:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
 
-000002ae <.LVL41>:
+000002a8 <.LVL36>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:454
 }
- 2ae:	08 95       	ret
+ 2a8:	08 95       	ret
 
-000002b0 <bsp_get_heater_temperature_sensor_measurement>:
-bsp_get_heater_temperature_sensor_measurement():
+000002aa <bsp_get_battery_temperature_sensor_measurement>:
+bsp_get_battery_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:457
 
-bsp_status_t bsp_get_heater_temperature_sensor_measurement(uint16_t *voltage_mv)
-{   
- 2b0:	cf 93       	push	r28
+bsp_status_t bsp_get_battery_temperature_sensor_measurement(uint16_t *voltage_mv)
+{
+ 2aa:	cf 93       	push	r28
 
-000002b2 <.LCFI4>:
- 2b2:	df 93       	push	r29
+000002ac <.LCFI3>:
+ 2ac:	df 93       	push	r29
 
-000002b4 <.LCFI5>:
- 2b4:	c8 2f       	mov	r28, r24
- 2b6:	d9 2f       	mov	r29, r25
+000002ae <.LCFI4>:
+ 2ae:	c8 2f       	mov	r28, r24
+ 2b0:	d9 2f       	mov	r29, r25
 
-000002b8 <.Loc.270>:
+000002b2 <.Loc.260>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:460
     uint16_t adc_result;
 
     if (voltage_mv == NULL)
- 2b8:	20 97       	sbiw	r28, 0x00	; 0
- 2ba:	f1 f0       	breq	.+60     	; 0x2f8 <.L37>
+ 2b2:	20 97       	sbiw	r28, 0x00	; 0
+ 2b4:	f1 f0       	breq	.+60     	; 0x2f2 <.L37>
 
-000002bc <.Loc.273>:
+000002b6 <.Loc.263>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:465
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_conversion_in_progress)
- 2bc:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
+ 2b6:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
 
-000002c0 <.LVL43>:
- 2c0:	81 15       	cp	r24, r1
- 2c2:	e1 f0       	breq	.+56     	; 0x2fc <.L38>
+000002ba <.LVL38>:
+ 2ba:	81 15       	cp	r24, r1
+ 2bc:	e1 f0       	breq	.+56     	; 0x2f6 <.L38>
 
-000002c4 <.LBB56>:
+000002be <.LBB48>:
 adc_is_conversion_complete():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:238
     return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
- 2c4:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7e39>
+ 2be:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7ddb>
 
-000002c8 <.LBE56>:
-bsp_get_heater_temperature_sensor_measurement():
+000002c2 <.LBE48>:
+bsp_get_battery_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:470 (discriminator 1)
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_is_conversion_complete())
- 2c8:	80 ff       	sbrs	r24, 0
- 2ca:	1a c0       	rjmp	.+52     	; 0x300 <.L39>
+ 2c2:	80 ff       	sbrs	r24, 0
+ 2c4:	1a c0       	rjmp	.+52     	; 0x2fa <.L39>
 
-000002cc <.LBB58>:
+000002c6 <.LBB50>:
 adc_get_conversion_result():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:246
     result = ADC1.RES;
- 2cc:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3e>
- 2d0:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3f>
+ 2c6:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7de0>
+ 2ca:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7de1>
 
-000002d4 <.LVL44>:
+000002ce <.LVL39>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:248
     adc_conversion_in_progress = false;
- 2d4:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
+ 2ce:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
 
-000002d8 <.LBB60>:
+000002d2 <.LBB52>:
 adc_convert_to_voltage_mv():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:257
     voltage_mv = ((uint32_t)adc_result * ADC_REFERENCE_VOLTAGE_MV) / ADC_MAX_RESULT;
- 2d8:	af ec       	ldi	r26, 0xCF	; 207
- 2da:	b3 e1       	ldi	r27, 0x13	; 19
- 2dc:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+ 2d2:	af ec       	ldi	r26, 0xCF	; 207
+ 2d4:	b3 e1       	ldi	r27, 0x13	; 19
+ 2d6:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
-000002e0 <.Loc.296>:
- 2e0:	2f ef       	ldi	r18, 0xFF	; 255
- 2e2:	33 e0       	ldi	r19, 0x03	; 3
- 2e4:	40 e0       	ldi	r20, 0x00	; 0
- 2e6:	50 e0       	ldi	r21, 0x00	; 0
+000002da <.Loc.286>:
+ 2da:	2f ef       	ldi	r18, 0xFF	; 255
+ 2dc:	33 e0       	ldi	r19, 0x03	; 3
+ 2de:	40 e0       	ldi	r20, 0x00	; 0
+ 2e0:	50 e0       	ldi	r21, 0x00	; 0
 
-000002e8 <.LVL46>:
- 2e8:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
+000002e2 <.LVL41>:
+ 2e2:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
 
-000002ec <.Loc.298>:
+000002e6 <.Loc.288>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:259
     return (uint16_t)voltage_mv;
- 2ec:	28 83       	st	Y, r18
- 2ee:	39 83       	std	Y+1, r19	; 0x01
+ 2e6:	28 83       	st	Y, r18
+ 2e8:	39 83       	std	Y+1, r19	; 0x01
 
-000002f0 <.LBE60>:
-bsp_get_heater_temperature_sensor_measurement():
+000002ea <.LBE52>:
+bsp_get_battery_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:479
 
     adc_result = adc_get_conversion_result();
@@ -1093,140 +1070,140 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:479
     *voltage_mv = adc_convert_to_voltage_mv(adc_result);
 
     return BSP_STATUS_OK;
- 2f0:	80 e0       	ldi	r24, 0x00	; 0
+ 2ea:	80 e0       	ldi	r24, 0x00	; 0
 
-000002f2 <.L35>:
+000002ec <.L35>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:480
 }
- 2f2:	df 91       	pop	r29
- 2f4:	cf 91       	pop	r28
- 2f6:	08 95       	ret
+ 2ec:	df 91       	pop	r29
+ 2ee:	cf 91       	pop	r28
+ 2f0:	08 95       	ret
 
-000002f8 <.L37>:
+000002f2 <.L37>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:462
         return BSP_STATUS_ERROR;
- 2f8:	83 e0       	ldi	r24, 0x03	; 3
+ 2f2:	83 e0       	ldi	r24, 0x03	; 3
 
-000002fa <.LVL49>:
- 2fa:	fb cf       	rjmp	.-10     	; 0x2f2 <.L35>
+000002f4 <.LVL44>:
+ 2f4:	fb cf       	rjmp	.-10     	; 0x2ec <.L35>
 
-000002fc <.L38>:
+000002f6 <.L38>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:467
         return BSP_STATUS_ERROR;
- 2fc:	83 e0       	ldi	r24, 0x03	; 3
- 2fe:	f9 cf       	rjmp	.-14     	; 0x2f2 <.L35>
+ 2f6:	83 e0       	ldi	r24, 0x03	; 3
+ 2f8:	f9 cf       	rjmp	.-14     	; 0x2ec <.L35>
 
-00000300 <.L39>:
+000002fa <.L39>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:472
         return BSP_STATUS_PENDING;
- 300:	82 e0       	ldi	r24, 0x02	; 2
- 302:	f7 cf       	rjmp	.-18     	; 0x2f2 <.L35>
+ 2fa:	82 e0       	ldi	r24, 0x02	; 2
+ 2fc:	f7 cf       	rjmp	.-18     	; 0x2ec <.L35>
 
-00000304 <bsp_request_heater_current_sensor_measurement>:
-bsp_request_heater_current_sensor_measurement():
+000002fe <bsp_request_heater_temperature_sensor_measurement>:
+bsp_request_heater_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:484
 
-bsp_status_t bsp_request_heater_current_sensor_measurement(void)
+bsp_status_t bsp_request_heater_temperature_sensor_measurement(void)
 {
-    return adc_start_conversion(ADC_CHANNEL_HEATER_CURRENT);
- 304:	83 e0       	ldi	r24, 0x03	; 3
- 306:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
+    return adc_start_conversion(ADC_CHANNEL_HEATER_TEMPERATURE);
+ 2fe:	82 e0       	ldi	r24, 0x02	; 2
+ 300:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
 
-0000030a <.LVL50>:
+00000304 <.LVL45>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:485
 }
- 30a:	08 95       	ret
+ 304:	08 95       	ret
 
-0000030c <bsp_get_heater_current_sensor_measurement>:
-bsp_get_heater_current_sensor_measurement():
+00000306 <bsp_get_heater_temperature_sensor_measurement>:
+bsp_get_heater_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:488
 
-bsp_status_t bsp_get_heater_current_sensor_measurement(uint16_t *voltage_mv)
-{
- 30c:	cf 93       	push	r28
+bsp_status_t bsp_get_heater_temperature_sensor_measurement(uint16_t *voltage_mv)
+{   
+ 306:	cf 93       	push	r28
 
-0000030e <.LCFI6>:
- 30e:	df 93       	push	r29
+00000308 <.LCFI5>:
+ 308:	df 93       	push	r29
 
-00000310 <.LCFI7>:
- 310:	c8 2f       	mov	r28, r24
- 312:	d9 2f       	mov	r29, r25
+0000030a <.LCFI6>:
+ 30a:	c8 2f       	mov	r28, r24
+ 30c:	d9 2f       	mov	r29, r25
 
-00000314 <.Loc.312>:
+0000030e <.Loc.302>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:491
     uint16_t adc_result;
 
     if (voltage_mv == NULL)
- 314:	20 97       	sbiw	r28, 0x00	; 0
- 316:	f1 f0       	breq	.+60     	; 0x354 <.L43>
+ 30e:	20 97       	sbiw	r28, 0x00	; 0
+ 310:	f1 f0       	breq	.+60     	; 0x34e <.L43>
 
-00000318 <.Loc.315>:
+00000312 <.Loc.305>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:496
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_conversion_in_progress)
- 318:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
+ 312:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
 
-0000031c <.LVL52>:
- 31c:	81 15       	cp	r24, r1
- 31e:	e1 f0       	breq	.+56     	; 0x358 <.L44>
+00000316 <.LVL47>:
+ 316:	81 15       	cp	r24, r1
+ 318:	e1 f0       	breq	.+56     	; 0x352 <.L44>
 
-00000320 <.LBB68>:
+0000031a <.LBB60>:
 adc_is_conversion_complete():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:238
     return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
- 320:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7e39>
+ 31a:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7ddb>
 
-00000324 <.LBE68>:
-bsp_get_heater_current_sensor_measurement():
+0000031e <.LBE60>:
+bsp_get_heater_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:501 (discriminator 1)
     {
         return BSP_STATUS_ERROR;
     }
 
     if (!adc_is_conversion_complete())
- 324:	80 ff       	sbrs	r24, 0
- 326:	1a c0       	rjmp	.+52     	; 0x35c <.L45>
+ 31e:	80 ff       	sbrs	r24, 0
+ 320:	1a c0       	rjmp	.+52     	; 0x356 <.L45>
 
-00000328 <.LBB70>:
+00000322 <.LBB62>:
 adc_get_conversion_result():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:246
     result = ADC1.RES;
- 328:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3e>
- 32c:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7e3f>
+ 322:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7de0>
+ 326:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7de1>
 
-00000330 <.LVL53>:
+0000032a <.LVL48>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:248
     adc_conversion_in_progress = false;
- 330:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
+ 32a:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
 
-00000334 <.LBB72>:
+0000032e <.LBB64>:
 adc_convert_to_voltage_mv():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:257
     voltage_mv = ((uint32_t)adc_result * ADC_REFERENCE_VOLTAGE_MV) / ADC_MAX_RESULT;
- 334:	af ec       	ldi	r26, 0xCF	; 207
- 336:	b3 e1       	ldi	r27, 0x13	; 19
- 338:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+ 32e:	af ec       	ldi	r26, 0xCF	; 207
+ 330:	b3 e1       	ldi	r27, 0x13	; 19
+ 332:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
-0000033c <.Loc.338>:
- 33c:	2f ef       	ldi	r18, 0xFF	; 255
- 33e:	33 e0       	ldi	r19, 0x03	; 3
- 340:	40 e0       	ldi	r20, 0x00	; 0
- 342:	50 e0       	ldi	r21, 0x00	; 0
+00000336 <.Loc.328>:
+ 336:	2f ef       	ldi	r18, 0xFF	; 255
+ 338:	33 e0       	ldi	r19, 0x03	; 3
+ 33a:	40 e0       	ldi	r20, 0x00	; 0
+ 33c:	50 e0       	ldi	r21, 0x00	; 0
 
-00000344 <.LVL55>:
- 344:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
+0000033e <.LVL50>:
+ 33e:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
 
-00000348 <.Loc.340>:
+00000342 <.Loc.330>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:259
     return (uint16_t)voltage_mv;
- 348:	28 83       	st	Y, r18
- 34a:	39 83       	std	Y+1, r19	; 0x01
+ 342:	28 83       	st	Y, r18
+ 344:	39 83       	std	Y+1, r19	; 0x01
 
-0000034c <.LBE72>:
-bsp_get_heater_current_sensor_measurement():
+00000346 <.LBE64>:
+bsp_get_heater_temperature_sensor_measurement():
 C:/Users/jhoan/Projects/bringup_test/bsp.c:510
 
     adc_result = adc_get_conversion_result();
@@ -1234,49 +1211,190 @@ C:/Users/jhoan/Projects/bringup_test/bsp.c:510
     *voltage_mv = adc_convert_to_voltage_mv(adc_result);
 
     return BSP_STATUS_OK;
- 34c:	80 e0       	ldi	r24, 0x00	; 0
+ 346:	80 e0       	ldi	r24, 0x00	; 0
 
-0000034e <.L41>:
+00000348 <.L41>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:511
 }
- 34e:	df 91       	pop	r29
- 350:	cf 91       	pop	r28
- 352:	08 95       	ret
+ 348:	df 91       	pop	r29
+ 34a:	cf 91       	pop	r28
+ 34c:	08 95       	ret
 
-00000354 <.L43>:
+0000034e <.L43>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:493
         return BSP_STATUS_ERROR;
- 354:	83 e0       	ldi	r24, 0x03	; 3
+ 34e:	83 e0       	ldi	r24, 0x03	; 3
 
-00000356 <.LVL58>:
- 356:	fb cf       	rjmp	.-10     	; 0x34e <.L41>
+00000350 <.LVL53>:
+ 350:	fb cf       	rjmp	.-10     	; 0x348 <.L41>
 
-00000358 <.L44>:
+00000352 <.L44>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:498
         return BSP_STATUS_ERROR;
- 358:	83 e0       	ldi	r24, 0x03	; 3
- 35a:	f9 cf       	rjmp	.-14     	; 0x34e <.L41>
+ 352:	83 e0       	ldi	r24, 0x03	; 3
+ 354:	f9 cf       	rjmp	.-14     	; 0x348 <.L41>
 
-0000035c <.L45>:
+00000356 <.L45>:
 C:/Users/jhoan/Projects/bringup_test/bsp.c:503
         return BSP_STATUS_PENDING;
- 35c:	82 e0       	ldi	r24, 0x02	; 2
- 35e:	f7 cf       	rjmp	.-18     	; 0x34e <.L41>
+ 356:	82 e0       	ldi	r24, 0x02	; 2
+ 358:	f7 cf       	rjmp	.-18     	; 0x348 <.L41>
 
-00000360 <bsp_get_heater_temperature_hw_config>:
+0000035a <bsp_request_heater_current_sensor_measurement>:
+bsp_request_heater_current_sensor_measurement():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:515
+
+bsp_status_t bsp_request_heater_current_sensor_measurement(void)
+{
+    return adc_start_conversion(ADC_CHANNEL_HEATER_CURRENT);
+ 35a:	83 e0       	ldi	r24, 0x03	; 3
+ 35c:	0e 94 5d 00 	call	0xba	; 0xba <adc_start_conversion>
+
+00000360 <.LVL54>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:516
+}
+ 360:	08 95       	ret
+
+00000362 <bsp_get_heater_current_sensor_measurement>:
+bsp_get_heater_current_sensor_measurement():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:519
+
+bsp_status_t bsp_get_heater_current_sensor_measurement(uint16_t *voltage_mv)
+{
+ 362:	cf 93       	push	r28
+
+00000364 <.LCFI7>:
+ 364:	df 93       	push	r29
+
+00000366 <.LCFI8>:
+ 366:	c8 2f       	mov	r28, r24
+ 368:	d9 2f       	mov	r29, r25
+
+0000036a <.Loc.344>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:522
+    uint16_t adc_result;
+
+    if (voltage_mv == NULL)
+ 36a:	20 97       	sbiw	r28, 0x00	; 0
+ 36c:	f1 f0       	breq	.+60     	; 0x3aa <.L49>
+
+0000036e <.Loc.347>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:527
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_conversion_in_progress)
+ 36e:	80 91 0c 38 	lds	r24, 0x380C	; 0x80380c <adc_conversion_in_progress>
+
+00000372 <.LVL56>:
+ 372:	81 15       	cp	r24, r1
+ 374:	e1 f0       	breq	.+56     	; 0x3ae <.L50>
+
+00000376 <.LBB72>:
+adc_is_conversion_complete():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:238
+    return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
+ 376:	80 91 4b 06 	lds	r24, 0x064B	; 0x80064b <ntc_10k_3950K_resistance_table_ohms+0x7f7ddb>
+
+0000037a <.LBE72>:
+bsp_get_heater_current_sensor_measurement():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:532 (discriminator 1)
+    {
+        return BSP_STATUS_ERROR;
+    }
+
+    if (!adc_is_conversion_complete())
+ 37a:	80 ff       	sbrs	r24, 0
+ 37c:	1a c0       	rjmp	.+52     	; 0x3b2 <.L51>
+
+0000037e <.LBB74>:
+adc_get_conversion_result():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:246
+    result = ADC1.RES;
+ 37e:	20 91 50 06 	lds	r18, 0x0650	; 0x800650 <ntc_10k_3950K_resistance_table_ohms+0x7f7de0>
+ 382:	30 91 51 06 	lds	r19, 0x0651	; 0x800651 <ntc_10k_3950K_resistance_table_ohms+0x7f7de1>
+
+00000386 <.LVL57>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:248
+    adc_conversion_in_progress = false;
+ 386:	10 92 0c 38 	sts	0x380C, r1	; 0x80380c <adc_conversion_in_progress>
+
+0000038a <.LBB76>:
+adc_convert_to_voltage_mv():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:257
+    voltage_mv = ((uint32_t)adc_result * ADC_REFERENCE_VOLTAGE_MV) / ADC_MAX_RESULT;
+ 38a:	af ec       	ldi	r26, 0xCF	; 207
+ 38c:	b3 e1       	ldi	r27, 0x13	; 19
+ 38e:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
+
+00000392 <.Loc.370>:
+ 392:	2f ef       	ldi	r18, 0xFF	; 255
+ 394:	33 e0       	ldi	r19, 0x03	; 3
+ 396:	40 e0       	ldi	r20, 0x00	; 0
+ 398:	50 e0       	ldi	r21, 0x00	; 0
+
+0000039a <.LVL59>:
+ 39a:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
+
+0000039e <.Loc.372>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:259
+    return (uint16_t)voltage_mv;
+ 39e:	28 83       	st	Y, r18
+ 3a0:	39 83       	std	Y+1, r19	; 0x01
+
+000003a2 <.LBE76>:
+bsp_get_heater_current_sensor_measurement():
+C:/Users/jhoan/Projects/bringup_test/bsp.c:541
+
+    adc_result = adc_get_conversion_result();
+
+    *voltage_mv = adc_convert_to_voltage_mv(adc_result);
+
+    return BSP_STATUS_OK;
+ 3a2:	80 e0       	ldi	r24, 0x00	; 0
+
+000003a4 <.L47>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:542
+}
+ 3a4:	df 91       	pop	r29
+ 3a6:	cf 91       	pop	r28
+ 3a8:	08 95       	ret
+
+000003aa <.L49>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:524
+        return BSP_STATUS_ERROR;
+ 3aa:	83 e0       	ldi	r24, 0x03	; 3
+
+000003ac <.LVL62>:
+ 3ac:	fb cf       	rjmp	.-10     	; 0x3a4 <.L47>
+
+000003ae <.L50>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:529
+        return BSP_STATUS_ERROR;
+ 3ae:	83 e0       	ldi	r24, 0x03	; 3
+ 3b0:	f9 cf       	rjmp	.-14     	; 0x3a4 <.L47>
+
+000003b2 <.L51>:
+C:/Users/jhoan/Projects/bringup_test/bsp.c:534
+        return BSP_STATUS_PENDING;
+ 3b2:	82 e0       	ldi	r24, 0x02	; 2
+ 3b4:	f7 cf       	rjmp	.-18     	; 0x3a4 <.L47>
+
+000003b6 <bsp_get_heater_temperature_hw_config>:
 bsp_get_heater_temperature_hw_config():
-C:/Users/jhoan/Projects/bringup_test/bsp.c:526
+C:/Users/jhoan/Projects/bringup_test/bsp.c:557
 }
 
 const bsp_heater_temperature_hw_config_t *bsp_get_heater_temperature_hw_config(void)
 {
     return &heater_temperature_sensor;
 }
- 360:	80 e0       	ldi	r24, 0x00	; 0
- 362:	98 e3       	ldi	r25, 0x38	; 56
- 364:	08 95       	ret
+ 3b6:	80 e0       	ldi	r24, 0x00	; 0
+ 3b8:	98 e3       	ldi	r25, 0x38	; 56
+ 3ba:	08 95       	ret
 
-00000366 <voltage_to_temperature>:
+000003bc <voltage_to_temperature>:
 voltage_to_temperature():
 C:/Users/jhoan/Projects/bringup_test/main.c:61
 void control_on_off(uint16_t current_temperature);
@@ -1285,75 +1403,75 @@ void control_on_off(uint16_t current_temperature);
 
 uint16_t voltage_to_temperature(const bsp_heater_temperature_hw_config_t *sensor_config, uint16_t ntc_voltage_mv)
 {
- 366:	8f 92       	push	r8
+ 3bc:	8f 92       	push	r8
 
-00000368 <.LCFI0>:
- 368:	9f 92       	push	r9
+000003be <.LCFI0>:
+ 3be:	9f 92       	push	r9
 
-0000036a <.LCFI1>:
- 36a:	bf 92       	push	r11
+000003c0 <.LCFI1>:
+ 3c0:	bf 92       	push	r11
 
-0000036c <.LCFI2>:
- 36c:	cf 92       	push	r12
+000003c2 <.LCFI2>:
+ 3c2:	cf 92       	push	r12
 
-0000036e <.LCFI3>:
- 36e:	df 92       	push	r13
+000003c4 <.LCFI3>:
+ 3c4:	df 92       	push	r13
 
-00000370 <.LCFI4>:
- 370:	ef 92       	push	r14
+000003c6 <.LCFI4>:
+ 3c6:	ef 92       	push	r14
 
-00000372 <.LCFI5>:
- 372:	ff 92       	push	r15
+000003c8 <.LCFI5>:
+ 3c8:	ff 92       	push	r15
 
-00000374 <.LCFI6>:
- 374:	0f 93       	push	r16
+000003ca <.LCFI6>:
+ 3ca:	0f 93       	push	r16
 
-00000376 <.LCFI7>:
- 376:	1f 93       	push	r17
+000003cc <.LCFI7>:
+ 3cc:	1f 93       	push	r17
 
-00000378 <.LCFI8>:
- 378:	cf 93       	push	r28
+000003ce <.LCFI8>:
+ 3ce:	cf 93       	push	r28
 
-0000037a <.LCFI9>:
- 37a:	df 93       	push	r29
+000003d0 <.LCFI9>:
+ 3d0:	df 93       	push	r29
 
-0000037c <.LCFI10>:
- 37c:	00 d0       	rcall	.+0      	; 0x37e <L0^A>
+000003d2 <.LCFI10>:
+ 3d2:	00 d0       	rcall	.+0      	; 0x3d4 <L0^A>
 
-0000037e <L0^A>:
- 37e:	00 d0       	rcall	.+0      	; 0x380 <L0^A>
+000003d4 <L0^A>:
+ 3d4:	00 d0       	rcall	.+0      	; 0x3d6 <L0^A>
 
-00000380 <L0^A>:
- 380:	00 d0       	rcall	.+0      	; 0x382 <L0^A>
+000003d6 <L0^A>:
+ 3d6:	00 d0       	rcall	.+0      	; 0x3d8 <L0^A>
 
-00000382 <L0^A>:
- 382:	cd b7       	in	r28, 0x3d	; 61
- 384:	de b7       	in	r29, 0x3e	; 62
+000003d8 <L0^A>:
+ 3d8:	cd b7       	in	r28, 0x3d	; 61
+ 3da:	de b7       	in	r29, 0x3e	; 62
 
-00000386 <.LCFI12>:
- 386:	e8 2e       	mov	r14, r24
- 388:	f9 2e       	mov	r15, r25
- 38a:	e6 2f       	mov	r30, r22
- 38c:	f7 2f       	mov	r31, r23
+000003dc <.LCFI12>:
+ 3dc:	e8 2e       	mov	r14, r24
+ 3de:	f9 2e       	mov	r15, r25
+ 3e0:	e6 2f       	mov	r30, r22
+ 3e2:	f7 2f       	mov	r31, r23
 
-0000038e <.Loc.2>:
+000003e4 <.Loc.2>:
 C:/Users/jhoan/Projects/bringup_test/main.c:64
     if (ntc_voltage_mv == 0U) // NTC unconnected
     {
         return 1000U;
- 38e:	88 ee       	ldi	r24, 0xE8	; 232
- 390:	93 e0       	ldi	r25, 0x03	; 3
+ 3e4:	88 ee       	ldi	r24, 0xE8	; 232
+ 3e6:	93 e0       	ldi	r25, 0x03	; 3
 
-00000392 <.LVL1>:
+000003e8 <.LVL1>:
 C:/Users/jhoan/Projects/bringup_test/main.c:62
     if (ntc_voltage_mv == 0U) // NTC unconnected
- 392:	30 97       	sbiw	r30, 0x00	; 0
- 394:	09 f4       	brne	.+2      	; 0x398 <.LBB2>
+ 3e8:	30 97       	sbiw	r30, 0x00	; 0
+ 3ea:	09 f4       	brne	.+2      	; 0x3ee <.LBB2>
 
-00000396 <L0^A>:
- 396:	7a c0       	rjmp	.+244    	; 0x48c <.L1>
+000003ec <L0^A>:
+ 3ec:	7a c0       	rjmp	.+244    	; 0x4e2 <.L1>
 
-00000398 <.LBB2>:
+000003ee <.LBB2>:
 C:/Users/jhoan/Projects/bringup_test/main.c:75 (discriminator 1)
     ntc_resistor = ntc_resistor / ntc_voltage_mv;
 
@@ -1361,229 +1479,229 @@ C:/Users/jhoan/Projects/bringup_test/main.c:75 (discriminator 1)
     uint16_t temperature = 0U;
 
     for (uint8_t i = 0; i < sensor_config->ntc_resistance_table_size - 1; i++)
- 398:	d7 01       	movw	r26, r14
- 39a:	18 96       	adiw	r26, 0x08	; 8
- 39c:	8c 90       	ld	r8, X
+ 3ee:	d7 01       	movw	r26, r14
+ 3f0:	18 96       	adiw	r26, 0x08	; 8
+ 3f2:	8c 90       	ld	r8, X
 
-0000039e <.Loc.13>:
- 39e:	b2 e0       	ldi	r27, 0x02	; 2
- 3a0:	8b 16       	cp	r8, r27
- 3a2:	08 f4       	brcc	.+2      	; 0x3a6 <.LBE2>
+000003f4 <.Loc.13>:
+ 3f4:	b2 e0       	ldi	r27, 0x02	; 2
+ 3f6:	8b 16       	cp	r8, r27
+ 3f8:	08 f4       	brcc	.+2      	; 0x3fc <.LBE2>
 
-000003a4 <L0^A>:
- 3a4:	85 c0       	rjmp	.+266    	; 0x4b0 <.L7>
+000003fa <L0^A>:
+ 3fa:	85 c0       	rjmp	.+266    	; 0x506 <.L7>
 
-000003a6 <.LBE2>:
+000003fc <.LBE2>:
 C:/Users/jhoan/Projects/bringup_test/main.c:68
     uint32_t ntc_resistor = sensor_config->series_resistance_ohms * (sensor_config->voltage_referece_mv - ntc_voltage_mv);
- 3a6:	d7 01       	movw	r26, r14
- 3a8:	8d 91       	ld	r24, X+
- 3aa:	9d 91       	ld	r25, X+
+ 3fc:	d7 01       	movw	r26, r14
+ 3fe:	8d 91       	ld	r24, X+
+ 400:	9d 91       	ld	r25, X+
 
-000003ac <.LVL3>:
- 3ac:	8e 1b       	sub	r24, r30
- 3ae:	9f 0b       	sbc	r25, r31
+00000402 <.LVL3>:
+ 402:	8e 1b       	sub	r24, r30
+ 404:	9f 0b       	sbc	r25, r31
 
-000003b0 <.Loc.16>:
- 3b0:	2d 91       	ld	r18, X+
- 3b2:	3d 91       	ld	r19, X+
- 3b4:	4d 91       	ld	r20, X+
- 3b6:	5d 91       	ld	r21, X+
+00000406 <.Loc.16>:
+ 406:	2d 91       	ld	r18, X+
+ 408:	3d 91       	ld	r19, X+
+ 40a:	4d 91       	ld	r20, X+
+ 40c:	5d 91       	ld	r21, X+
 
-000003b8 <.LVL4>:
- 3b8:	dc 01       	movw	r26, r24
+0000040e <.LVL4>:
+ 40e:	dc 01       	movw	r26, r24
 
-000003ba <.LVL5>:
- 3ba:	0e 94 fc 03 	call	0x7f8	; 0x7f8 <__muluhisi3>
+00000410 <.LVL5>:
+ 410:	0e 94 2b 04 	call	0x856	; 0x856 <__muluhisi3>
 
-000003be <.LVL6>:
+00000414 <.LVL6>:
 C:/Users/jhoan/Projects/bringup_test/main.c:69
     ntc_resistor = ntc_resistor + ntc_voltage_mv / 2; // for round to nearest
- 3be:	9f 01       	movw	r18, r30
+ 414:	9f 01       	movw	r18, r30
 
-000003c0 <.LVL7>:
- 3c0:	36 95       	lsr	r19
- 3c2:	27 95       	ror	r18
+00000416 <.LVL7>:
+ 416:	36 95       	lsr	r19
+ 418:	27 95       	ror	r18
 
-000003c4 <.LVL8>:
- 3c4:	62 0f       	add	r22, r18
- 3c6:	73 1f       	adc	r23, r19
- 3c8:	81 1d       	adc	r24, r1
- 3ca:	91 1d       	adc	r25, r1
+0000041a <.LVL8>:
+ 41a:	62 0f       	add	r22, r18
+ 41c:	73 1f       	adc	r23, r19
+ 41e:	81 1d       	adc	r24, r1
+ 420:	91 1d       	adc	r25, r1
 
-000003cc <.Loc.22>:
+00000422 <.Loc.22>:
 C:/Users/jhoan/Projects/bringup_test/main.c:70
     ntc_resistor = ntc_resistor / ntc_voltage_mv;
- 3cc:	9f 01       	movw	r18, r30
+ 422:	9f 01       	movw	r18, r30
 
-000003ce <.LVL9>:
- 3ce:	40 e0       	ldi	r20, 0x00	; 0
- 3d0:	50 e0       	ldi	r21, 0x00	; 0
+00000424 <.LVL9>:
+ 424:	40 e0       	ldi	r20, 0x00	; 0
+ 426:	50 e0       	ldi	r21, 0x00	; 0
 
-000003d2 <.Loc.24>:
- 3d2:	0e 94 da 03 	call	0x7b4	; 0x7b4 <__udivmodsi4>
+00000428 <.Loc.24>:
+ 428:	0e 94 09 04 	call	0x812	; 0x812 <__udivmodsi4>
 
-000003d6 <.LVL10>:
- 3d6:	29 83       	std	Y+1, r18	; 0x01
- 3d8:	3a 83       	std	Y+2, r19	; 0x02
- 3da:	4b 83       	std	Y+3, r20	; 0x03
- 3dc:	5c 83       	std	Y+4, r21	; 0x04
- 3de:	89 01       	movw	r16, r18
- 3e0:	9a 01       	movw	r18, r20
+0000042c <.LVL10>:
+ 42c:	29 83       	std	Y+1, r18	; 0x01
+ 42e:	3a 83       	std	Y+2, r19	; 0x02
+ 430:	4b 83       	std	Y+3, r20	; 0x03
+ 432:	5c 83       	std	Y+4, r21	; 0x04
+ 434:	89 01       	movw	r16, r18
+ 436:	9a 01       	movw	r18, r20
 
-000003e2 <.LBB4>:
+00000438 <.LBB4>:
 C:/Users/jhoan/Projects/bringup_test/main.c:75 (discriminator 1)
     for (uint8_t i = 0; i < sensor_config->ntc_resistance_table_size - 1; i++)
- 3e2:	e8 2d       	mov	r30, r8
- 3e4:	e1 50       	subi	r30, 0x01	; 1
- 3e6:	ff 0b       	sbc	r31, r31
- 3e8:	ed 83       	std	Y+5, r30	; 0x05
- 3ea:	fe 83       	std	Y+6, r31	; 0x06
+ 438:	e8 2d       	mov	r30, r8
+ 43a:	e1 50       	subi	r30, 0x01	; 1
+ 43c:	ff 0b       	sbc	r31, r31
+ 43e:	ed 83       	std	Y+5, r30	; 0x05
+ 440:	fe 83       	std	Y+6, r31	; 0x06
 
-000003ec <.Loc.27>:
+00000442 <.Loc.27>:
 C:/Users/jhoan/Projects/bringup_test/main.c:77
     {
         if ((sensor_config->ntc_resistance_table_ohms[i] >= ntc_resistor) && ((ntc_resistor >= sensor_config->ntc_resistance_table_ohms[i + 1U]) || (i == sensor_config->ntc_resistance_table_size - 2U)))
- 3ec:	d7 01       	movw	r26, r14
- 3ee:	16 96       	adiw	r26, 0x06	; 6
- 3f0:	8d 91       	ld	r24, X+
- 3f2:	9d 91       	ld	r25, X+
+ 442:	d7 01       	movw	r26, r14
+ 444:	16 96       	adiw	r26, 0x06	; 6
+ 446:	8d 91       	ld	r24, X+
+ 448:	9d 91       	ld	r25, X+
 
-000003f4 <.Loc.28>:
+0000044a <.Loc.28>:
 C:/Users/jhoan/Projects/bringup_test/main.c:75
     for (uint8_t i = 0; i < sensor_config->ntc_resistance_table_size - 1; i++)
- 3f4:	b1 2c       	mov	r11, r1
+ 44a:	b1 2c       	mov	r11, r1
 
-000003f6 <.Loc.29>:
+0000044c <.Loc.29>:
 C:/Users/jhoan/Projects/bringup_test/main.c:77 (discriminator 2)
         if ((sensor_config->ntc_resistance_table_ohms[i] >= ntc_resistor) && ((ntc_resistor >= sensor_config->ntc_resistance_table_ohms[i + 1U]) || (i == sensor_config->ntc_resistance_table_size - 2U)))
- 3f6:	e8 2d       	mov	r30, r8
- 3f8:	e2 50       	subi	r30, 0x02	; 2
- 3fa:	ff 0b       	sbc	r31, r31
- 3fc:	4f 01       	movw	r8, r30
- 3fe:	07 c0       	rjmp	.+14     	; 0x40e <.L5>
+ 44c:	e8 2d       	mov	r30, r8
+ 44e:	e2 50       	subi	r30, 0x02	; 2
+ 450:	ff 0b       	sbc	r31, r31
+ 452:	4f 01       	movw	r8, r30
+ 454:	07 c0       	rjmp	.+14     	; 0x464 <.L5>
 
-00000400 <.L3>:
+00000456 <.L3>:
 C:/Users/jhoan/Projects/bringup_test/main.c:75 (discriminator 2)
     for (uint8_t i = 0; i < sensor_config->ntc_resistance_table_size - 1; i++)
- 400:	b3 94       	inc	r11
+ 456:	b3 94       	inc	r11
 
-00000402 <.Loc.31>:
+00000458 <.Loc.31>:
 C:/Users/jhoan/Projects/bringup_test/main.c:75 (discriminator 1)
- 402:	ad 81       	ldd	r26, Y+5	; 0x05
- 404:	be 81       	ldd	r27, Y+6	; 0x06
- 406:	ba 16       	cp	r11, r26
- 408:	1b 06       	cpc	r1, r27
- 40a:	0c f0       	brlt	.+2      	; 0x40e <.L5>
+ 458:	ad 81       	ldd	r26, Y+5	; 0x05
+ 45a:	be 81       	ldd	r27, Y+6	; 0x06
+ 45c:	ba 16       	cp	r11, r26
+ 45e:	1b 06       	cpc	r1, r27
+ 460:	0c f0       	brlt	.+2      	; 0x464 <.L5>
 
-0000040c <L0^A>:
- 40c:	4e c0       	rjmp	.+156    	; 0x4aa <.L9>
+00000462 <L0^A>:
+ 462:	4e c0       	rjmp	.+156    	; 0x500 <.L9>
 
-0000040e <.L5>:
+00000464 <.L5>:
 C:/Users/jhoan/Projects/bringup_test/main.c:77
         if ((sensor_config->ntc_resistance_table_ohms[i] >= ntc_resistor) && ((ntc_resistor >= sensor_config->ntc_resistance_table_ohms[i + 1U]) || (i == sensor_config->ntc_resistance_table_size - 2U)))
- 40e:	eb 2d       	mov	r30, r11
- 410:	f0 e0       	ldi	r31, 0x00	; 0
- 412:	af 01       	movw	r20, r30
- 414:	44 0f       	add	r20, r20
- 416:	55 1f       	adc	r21, r21
- 418:	dc 01       	movw	r26, r24
- 41a:	a4 0f       	add	r26, r20
- 41c:	b5 1f       	adc	r27, r21
- 41e:	6d 91       	ld	r22, X+
- 420:	7d 91       	ld	r23, X+
- 422:	12 97       	sbiw	r26, 0x02	; 2
- 424:	6b 01       	movw	r12, r22
- 426:	e1 2c       	mov	r14, r1
- 428:	f1 2c       	mov	r15, r1
+ 464:	eb 2d       	mov	r30, r11
+ 466:	f0 e0       	ldi	r31, 0x00	; 0
+ 468:	af 01       	movw	r20, r30
+ 46a:	44 0f       	add	r20, r20
+ 46c:	55 1f       	adc	r21, r21
+ 46e:	dc 01       	movw	r26, r24
+ 470:	a4 0f       	add	r26, r20
+ 472:	b5 1f       	adc	r27, r21
+ 474:	6d 91       	ld	r22, X+
+ 476:	7d 91       	ld	r23, X+
+ 478:	12 97       	sbiw	r26, 0x02	; 2
+ 47a:	6b 01       	movw	r12, r22
+ 47c:	e1 2c       	mov	r14, r1
+ 47e:	f1 2c       	mov	r15, r1
 
-0000042a <.Loc.34>:
- 42a:	60 17       	cp	r22, r16
- 42c:	71 07       	cpc	r23, r17
- 42e:	12 06       	cpc	r1, r18
- 430:	13 06       	cpc	r1, r19
- 432:	30 f3       	brcs	.-52     	; 0x400 <.L3>
+00000480 <.Loc.34>:
+ 480:	60 17       	cp	r22, r16
+ 482:	71 07       	cpc	r23, r17
+ 484:	12 06       	cpc	r1, r18
+ 486:	13 06       	cpc	r1, r19
+ 488:	30 f3       	brcs	.-52     	; 0x456 <.L3>
 
-00000434 <.Loc.35>:
+0000048a <.Loc.35>:
 C:/Users/jhoan/Projects/bringup_test/main.c:77 (discriminator 1)
- 434:	12 96       	adiw	r26, 0x02	; 2
- 436:	4d 91       	ld	r20, X+
- 438:	5d 91       	ld	r21, X+
+ 48a:	12 96       	adiw	r26, 0x02	; 2
+ 48c:	4d 91       	ld	r20, X+
+ 48e:	5d 91       	ld	r21, X+
 
-0000043a <.Loc.36>:
- 43a:	04 17       	cp	r16, r20
- 43c:	15 07       	cpc	r17, r21
- 43e:	21 05       	cpc	r18, r1
- 440:	31 05       	cpc	r19, r1
- 442:	28 f4       	brcc	.+10     	; 0x44e <.L4>
+00000490 <.Loc.36>:
+ 490:	04 17       	cp	r16, r20
+ 492:	15 07       	cpc	r17, r21
+ 494:	21 05       	cpc	r18, r1
+ 496:	31 05       	cpc	r19, r1
+ 498:	28 f4       	brcc	.+10     	; 0x4a4 <.L4>
 
-00000444 <.Loc.37>:
+0000049a <.Loc.37>:
 C:/Users/jhoan/Projects/bringup_test/main.c:77 (discriminator 2)
- 444:	e8 15       	cp	r30, r8
- 446:	f9 05       	cpc	r31, r9
- 448:	d9 f6       	brne	.-74     	; 0x400 <.L3>
- 44a:	e8 2d       	mov	r30, r8
- 44c:	f9 2d       	mov	r31, r9
+ 49a:	e8 15       	cp	r30, r8
+ 49c:	f9 05       	cpc	r31, r9
+ 49e:	d9 f6       	brne	.-74     	; 0x456 <.L3>
+ 4a0:	e8 2d       	mov	r30, r8
+ 4a2:	f9 2d       	mov	r31, r9
 
-0000044e <.L4>:
+000004a4 <.L4>:
 C:/Users/jhoan/Projects/bringup_test/main.c:80
         {
             uint16_t init_temperature = (uint16_t)(0U + 5U * i); // table starts from 0°C
             temperature = (sensor_config->ntc_resistance_table_ohms[i] - ntc_resistor) * 5U;
- 44e:	89 81       	ldd	r24, Y+1	; 0x01
- 450:	9a 81       	ldd	r25, Y+2	; 0x02
- 452:	ab 81       	ldd	r26, Y+3	; 0x03
- 454:	bc 81       	ldd	r27, Y+4	; 0x04
- 456:	c8 1a       	sub	r12, r24
- 458:	d9 0a       	sbc	r13, r25
+ 4a4:	89 81       	ldd	r24, Y+1	; 0x01
+ 4a6:	9a 81       	ldd	r25, Y+2	; 0x02
+ 4a8:	ab 81       	ldd	r26, Y+3	; 0x03
+ 4aa:	bc 81       	ldd	r27, Y+4	; 0x04
+ 4ac:	c8 1a       	sub	r12, r24
+ 4ae:	d9 0a       	sbc	r13, r25
 
-0000045a <.Loc.41>:
- 45a:	96 01       	movw	r18, r12
- 45c:	22 0f       	add	r18, r18
- 45e:	33 1f       	adc	r19, r19
- 460:	22 0f       	add	r18, r18
- 462:	33 1f       	adc	r19, r19
- 464:	2c 0d       	add	r18, r12
- 466:	3d 1d       	adc	r19, r13
+000004b0 <.Loc.41>:
+ 4b0:	96 01       	movw	r18, r12
+ 4b2:	22 0f       	add	r18, r18
+ 4b4:	33 1f       	adc	r19, r19
+ 4b6:	22 0f       	add	r18, r18
+ 4b8:	33 1f       	adc	r19, r19
+ 4ba:	2c 0d       	add	r18, r12
+ 4bc:	3d 1d       	adc	r19, r13
 
-00000468 <.LVL15>:
+000004be <.LVL15>:
 C:/Users/jhoan/Projects/bringup_test/main.c:81
             temperature = temperature + (sensor_config->ntc_resistance_table_ohms[i] - sensor_config->ntc_resistance_table_ohms[i+1]) / 2U; // for round to nearest
- 468:	64 1b       	sub	r22, r20
- 46a:	75 0b       	sbc	r23, r21
+ 4be:	64 1b       	sub	r22, r20
+ 4c0:	75 0b       	sbc	r23, r21
 
-0000046c <.Loc.44>:
- 46c:	cb 01       	movw	r24, r22
- 46e:	96 95       	lsr	r25
- 470:	87 95       	ror	r24
+000004c2 <.Loc.44>:
+ 4c2:	cb 01       	movw	r24, r22
+ 4c4:	96 95       	lsr	r25
+ 4c6:	87 95       	ror	r24
 
-00000472 <.Loc.45>:
- 472:	82 0f       	add	r24, r18
- 474:	93 1f       	adc	r25, r19
+000004c8 <.Loc.45>:
+ 4c8:	82 0f       	add	r24, r18
+ 4ca:	93 1f       	adc	r25, r19
 
-00000476 <.LVL16>:
+000004cc <.LVL16>:
 C:/Users/jhoan/Projects/bringup_test/main.c:82
             temperature = temperature / (sensor_config->ntc_resistance_table_ohms[i] - sensor_config->ntc_resistance_table_ohms[i+1]);
- 476:	0e 94 c6 03 	call	0x78c	; 0x78c <__udivmodhi4>
+ 4cc:	0e 94 f5 03 	call	0x7ea	; 0x7ea <__udivmodhi4>
 
-0000047a <.LVL17>:
+000004d0 <.LVL17>:
 C:/Users/jhoan/Projects/bringup_test/main.c:79
             uint16_t init_temperature = (uint16_t)(0U + 5U * i); // table starts from 0°C
- 47a:	cf 01       	movw	r24, r30
- 47c:	88 0f       	add	r24, r24
- 47e:	99 1f       	adc	r25, r25
- 480:	88 0f       	add	r24, r24
- 482:	99 1f       	adc	r25, r25
- 484:	8e 0f       	add	r24, r30
- 486:	9f 1f       	adc	r25, r31
+ 4d0:	cf 01       	movw	r24, r30
+ 4d2:	88 0f       	add	r24, r24
+ 4d4:	99 1f       	adc	r25, r25
+ 4d6:	88 0f       	add	r24, r24
+ 4d8:	99 1f       	adc	r25, r25
+ 4da:	8e 0f       	add	r24, r30
+ 4dc:	9f 1f       	adc	r25, r31
 
-00000488 <.Loc.50>:
+000004de <.Loc.50>:
 C:/Users/jhoan/Projects/bringup_test/main.c:83
             temperature = init_temperature + temperature;
- 488:	86 0f       	add	r24, r22
- 48a:	97 1f       	adc	r25, r23
+ 4de:	86 0f       	add	r24, r22
+ 4e0:	97 1f       	adc	r25, r23
 
-0000048c <.L1>:
+000004e2 <.L1>:
 C:/Users/jhoan/Projects/bringup_test/main.c:90
         }
     }
@@ -1591,39 +1709,39 @@ C:/Users/jhoan/Projects/bringup_test/main.c:90
     // assign values
     return temperature;
 }
- 48c:	26 96       	adiw	r28, 0x06	; 6
- 48e:	cd bf       	out	0x3d, r28	; 61
- 490:	de bf       	out	0x3e, r29	; 62
- 492:	df 91       	pop	r29
- 494:	cf 91       	pop	r28
- 496:	1f 91       	pop	r17
- 498:	0f 91       	pop	r16
- 49a:	ff 90       	pop	r15
- 49c:	ef 90       	pop	r14
- 49e:	df 90       	pop	r13
- 4a0:	cf 90       	pop	r12
- 4a2:	bf 90       	pop	r11
- 4a4:	9f 90       	pop	r9
- 4a6:	8f 90       	pop	r8
- 4a8:	08 95       	ret
+ 4e2:	26 96       	adiw	r28, 0x06	; 6
+ 4e4:	cd bf       	out	0x3d, r28	; 61
+ 4e6:	de bf       	out	0x3e, r29	; 62
+ 4e8:	df 91       	pop	r29
+ 4ea:	cf 91       	pop	r28
+ 4ec:	1f 91       	pop	r17
+ 4ee:	0f 91       	pop	r16
+ 4f0:	ff 90       	pop	r15
+ 4f2:	ef 90       	pop	r14
+ 4f4:	df 90       	pop	r13
+ 4f6:	cf 90       	pop	r12
+ 4f8:	bf 90       	pop	r11
+ 4fa:	9f 90       	pop	r9
+ 4fc:	8f 90       	pop	r8
+ 4fe:	08 95       	ret
 
-000004aa <.L9>:
+00000500 <.L9>:
 C:/Users/jhoan/Projects/bringup_test/main.c:73
     uint16_t temperature = 0U;
- 4aa:	80 e0       	ldi	r24, 0x00	; 0
- 4ac:	90 e0       	ldi	r25, 0x00	; 0
+ 500:	80 e0       	ldi	r24, 0x00	; 0
+ 502:	90 e0       	ldi	r25, 0x00	; 0
 
-000004ae <.LBB5>:
- 4ae:	ee cf       	rjmp	.-36     	; 0x48c <.L1>
+00000504 <.LBB5>:
+ 504:	ee cf       	rjmp	.-36     	; 0x4e2 <.L1>
 
-000004b0 <.L7>:
- 4b0:	80 e0       	ldi	r24, 0x00	; 0
- 4b2:	90 e0       	ldi	r25, 0x00	; 0
+00000506 <.L7>:
+ 506:	80 e0       	ldi	r24, 0x00	; 0
+ 508:	90 e0       	ldi	r25, 0x00	; 0
 
-000004b4 <.LVL21>:
- 4b4:	eb cf       	rjmp	.-42     	; 0x48c <.L1>
+0000050a <.LVL21>:
+ 50a:	eb cf       	rjmp	.-42     	; 0x4e2 <.L1>
 
-000004b6 <calculate_heater_duty_cycle>:
+0000050c <calculate_heater_duty_cycle>:
 calculate_heater_duty_cycle():
 C:/Users/jhoan/Projects/bringup_test/main.c:95
 
@@ -1631,22 +1749,22 @@ C:/Users/jhoan/Projects/bringup_test/main.c:95
 // kp should be between 0-100
 uint8_t calculate_heater_duty_cycle(uint16_t current_temp, uint16_t setpoint, uint8_t kp)
 {
- 4b6:	28 2f       	mov	r18, r24
- 4b8:	39 2f       	mov	r19, r25
- 4ba:	86 2f       	mov	r24, r22
+ 50c:	28 2f       	mov	r18, r24
+ 50e:	39 2f       	mov	r19, r25
+ 510:	86 2f       	mov	r24, r22
 
-000004bc <.LVL23>:
- 4bc:	97 2f       	mov	r25, r23
+00000512 <.LVL23>:
+ 512:	97 2f       	mov	r25, r23
 
-000004be <.Loc.60>:
+00000514 <.Loc.60>:
 C:/Users/jhoan/Projects/bringup_test/main.c:97
     // 0. If at or above setpoint, immediately return 0% duty cycle
     if (current_temp >= setpoint)
- 4be:	28 17       	cp	r18, r24
- 4c0:	39 07       	cpc	r19, r25
- 4c2:	30 f5       	brcc	.+76     	; 0x510 <.L14>
+ 514:	28 17       	cp	r18, r24
+ 516:	39 07       	cpc	r19, r25
+ 518:	30 f5       	brcc	.+76     	; 0x566 <.L14>
 
-000004c4 <.LVL24>:
+0000051a <.LVL24>:
 C:/Users/jhoan/Projects/bringup_test/main.c:103
     {
         return 0;
@@ -1654,66 +1772,66 @@ C:/Users/jhoan/Projects/bringup_test/main.c:103
 
     // 1. Calculate how far we are below the target
     uint16_t error = setpoint - current_temp;
- 4c4:	82 1b       	sub	r24, r18
- 4c6:	93 0b       	sbc	r25, r19
+ 51a:	82 1b       	sub	r24, r18
+ 51c:	93 0b       	sbc	r25, r19
 
-000004c8 <.LVL25>:
+0000051e <.LVL25>:
 C:/Users/jhoan/Projects/bringup_test/main.c:106
 
     // 2. Multiply error by proportional gain
     uint32_t duty_cycle = kp * error / 100;
- 4c8:	48 9f       	mul	r20, r24
- 4ca:	90 01       	movw	r18, r0
- 4cc:	49 9f       	mul	r20, r25
- 4ce:	30 0d       	add	r19, r0
- 4d0:	11 24       	eor	r1, r1
+ 51e:	48 9f       	mul	r20, r24
+ 520:	90 01       	movw	r18, r0
+ 522:	49 9f       	mul	r20, r25
+ 524:	30 0d       	add	r19, r0
+ 526:	11 24       	eor	r1, r1
 
-000004d2 <.LVL26>:
- 4d2:	36 95       	lsr	r19
- 4d4:	27 95       	ror	r18
- 4d6:	36 95       	lsr	r19
- 4d8:	27 95       	ror	r18
+00000528 <.LVL26>:
+ 528:	36 95       	lsr	r19
+ 52a:	27 95       	ror	r18
+ 52c:	36 95       	lsr	r19
+ 52e:	27 95       	ror	r18
 
-000004da <.LVL27>:
- 4da:	ab e7       	ldi	r26, 0x7B	; 123
- 4dc:	b4 e1       	ldi	r27, 0x14	; 20
- 4de:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+00000530 <.LVL27>:
+ 530:	ab e7       	ldi	r26, 0x7B	; 123
+ 532:	b4 e1       	ldi	r27, 0x14	; 20
+ 534:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
-000004e2 <.LVL28>:
- 4e2:	9c 01       	movw	r18, r24
- 4e4:	36 95       	lsr	r19
- 4e6:	27 95       	ror	r18
+00000538 <.LVL28>:
+ 538:	9c 01       	movw	r18, r24
+ 53a:	36 95       	lsr	r19
+ 53c:	27 95       	ror	r18
 
-000004e8 <.Loc.72>:
- 4e8:	c9 01       	movw	r24, r18
- 4ea:	a0 e0       	ldi	r26, 0x00	; 0
- 4ec:	b0 e0       	ldi	r27, 0x00	; 0
+0000053e <.Loc.72>:
+ 53e:	c9 01       	movw	r24, r18
+ 540:	a0 e0       	ldi	r26, 0x00	; 0
+ 542:	b0 e0       	ldi	r27, 0x00	; 0
 
-000004ee <.Loc.73>:
+00000544 <.Loc.73>:
 C:/Users/jhoan/Projects/bringup_test/main.c:109
 
     // 3. Clamp output strictly between 10% and 90%
     if (duty_cycle > 90U)
- 4ee:	24 31       	cpi	r18, 0x14	; 20
- 4f0:	31 05       	cpc	r19, r1
- 4f2:	20 f4       	brcc	.+8      	; 0x4fc <.L12>
- 4f4:	84 e1       	ldi	r24, 0x14	; 20
- 4f6:	90 e0       	ldi	r25, 0x00	; 0
- 4f8:	a0 e0       	ldi	r26, 0x00	; 0
- 4fa:	b0 e0       	ldi	r27, 0x00	; 0
+ 544:	24 31       	cpi	r18, 0x14	; 20
+ 546:	31 05       	cpc	r19, r1
+ 548:	20 f4       	brcc	.+8      	; 0x552 <.L12>
+ 54a:	84 e1       	ldi	r24, 0x14	; 20
+ 54c:	90 e0       	ldi	r25, 0x00	; 0
+ 54e:	a0 e0       	ldi	r26, 0x00	; 0
+ 550:	b0 e0       	ldi	r27, 0x00	; 0
 
-000004fc <.L12>:
- 4fc:	8b 35       	cpi	r24, 0x5B	; 91
- 4fe:	91 05       	cpc	r25, r1
- 500:	a1 05       	cpc	r26, r1
- 502:	b1 05       	cpc	r27, r1
- 504:	30 f0       	brcs	.+12     	; 0x512 <.L10>
- 506:	8a e5       	ldi	r24, 0x5A	; 90
- 508:	90 e0       	ldi	r25, 0x00	; 0
- 50a:	a0 e0       	ldi	r26, 0x00	; 0
- 50c:	b0 e0       	ldi	r27, 0x00	; 0
+00000552 <.L12>:
+ 552:	8b 35       	cpi	r24, 0x5B	; 91
+ 554:	91 05       	cpc	r25, r1
+ 556:	a1 05       	cpc	r26, r1
+ 558:	b1 05       	cpc	r27, r1
+ 55a:	30 f0       	brcs	.+12     	; 0x568 <.L10>
+ 55c:	8a e5       	ldi	r24, 0x5A	; 90
+ 55e:	90 e0       	ldi	r25, 0x00	; 0
+ 560:	a0 e0       	ldi	r26, 0x00	; 0
+ 562:	b0 e0       	ldi	r27, 0x00	; 0
 
-0000050e <.Loc.74>:
+00000564 <.Loc.74>:
 C:/Users/jhoan/Projects/bringup_test/main.c:122
     else
     {
@@ -1721,19 +1839,19 @@ C:/Users/jhoan/Projects/bringup_test/main.c:122
     }
 
     return duty_cycle;
- 50e:	08 95       	ret
+ 564:	08 95       	ret
 
-00000510 <.L14>:
+00000566 <.L14>:
 C:/Users/jhoan/Projects/bringup_test/main.c:99
         return 0;
- 510:	80 e0       	ldi	r24, 0x00	; 0
+ 566:	80 e0       	ldi	r24, 0x00	; 0
 
-00000512 <.L10>:
+00000568 <.L10>:
 C:/Users/jhoan/Projects/bringup_test/main.c:123
 }
- 512:	08 95       	ret
+ 568:	08 95       	ret
 
-00000514 <main>:
+0000056a <main>:
 main():
 C:/Users/jhoan/Projects/bringup_test/main.c:142
         // keep the last heater state
@@ -1742,205 +1860,205 @@ C:/Users/jhoan/Projects/bringup_test/main.c:142
 
 int main(void)
 {
- 514:	cd b7       	in	r28, 0x3d	; 61
- 516:	de b7       	in	r29, 0x3e	; 62
+ 56a:	cd b7       	in	r28, 0x3d	; 61
+ 56c:	de b7       	in	r29, 0x3e	; 62
 
-00000518 <.LCFI13>:
- 518:	60 97       	sbiw	r28, 0x10	; 16
+0000056e <.LCFI13>:
+ 56e:	60 97       	sbiw	r28, 0x10	; 16
 
-0000051a <.LCFI14>:
- 51a:	cd bf       	out	0x3d, r28	; 61
- 51c:	de bf       	out	0x3e, r29	; 62
+00000570 <.LCFI14>:
+ 570:	cd bf       	out	0x3d, r28	; 61
+ 572:	de bf       	out	0x3e, r29	; 62
 
-0000051e <.Loc.90>:
+00000574 <.Loc.90>:
 C:/Users/jhoan/Projects/bringup_test/main.c:143
     bsp_init();
- 51e:	0e 94 70 00 	call	0xe0	; 0xe0 <bsp_init>
+ 574:	0e 94 70 00 	call	0xe0	; 0xe0 <bsp_init>
 
-00000522 <.LVL35>:
+00000578 <.LVL35>:
 C:/Users/jhoan/Projects/bringup_test/main.c:145
 
     sensor_config = bsp_get_heater_temperature_hw_config();
- 522:	0e 94 b0 01 	call	0x360	; 0x360 <bsp_get_heater_temperature_hw_config>
+ 578:	0e 94 db 01 	call	0x3b6	; 0x3b6 <bsp_get_heater_temperature_hw_config>
 
-00000526 <.LVL36>:
+0000057c <.LVL36>:
 C:/Users/jhoan/Projects/bringup_test/main.c:145 (discriminator 1)
- 526:	80 93 14 38 	sts	0x3814, r24	; 0x803814 <sensor_config>
- 52a:	90 93 15 38 	sts	0x3815, r25	; 0x803815 <sensor_config+0x1>
+ 57c:	80 93 14 38 	sts	0x3814, r24	; 0x803814 <sensor_config>
+ 580:	90 93 15 38 	sts	0x3815, r25	; 0x803815 <sensor_config+0x1>
 
-0000052e <.Loc.94>:
+00000584 <.Loc.94>:
 C:/Users/jhoan/Projects/bringup_test/main.c:147
 
     bsp_set_user_led(USER_LED_RED);
- 52e:	81 e0       	ldi	r24, 0x01	; 1
- 530:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 584:	81 e0       	ldi	r24, 0x01	; 1
+ 586:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-00000534 <.LBB6>:
+0000058a <.LBB6>:
 C:/Users/jhoan/Projects/bringup_test/main.c:148
     for (volatile uint32_t i = 0U; i < 50000U; i++)
- 534:	1d 86       	std	Y+13, r1	; 0x0d
- 536:	1e 86       	std	Y+14, r1	; 0x0e
- 538:	1f 86       	std	Y+15, r1	; 0x0f
- 53a:	18 8a       	std	Y+16, r1	; 0x10
+ 58a:	1d 86       	std	Y+13, r1	; 0x0d
+ 58c:	1e 86       	std	Y+14, r1	; 0x0e
+ 58e:	1f 86       	std	Y+15, r1	; 0x0f
+ 590:	18 8a       	std	Y+16, r1	; 0x10
 
-0000053c <.Loc.98>:
+00000592 <.Loc.98>:
 C:/Users/jhoan/Projects/bringup_test/main.c:148 (discriminator 1)
- 53c:	8d 85       	ldd	r24, Y+13	; 0x0d
- 53e:	9e 85       	ldd	r25, Y+14	; 0x0e
- 540:	af 85       	ldd	r26, Y+15	; 0x0f
- 542:	b8 89       	ldd	r27, Y+16	; 0x10
- 544:	80 35       	cpi	r24, 0x50	; 80
- 546:	93 4c       	sbci	r25, 0xC3	; 195
- 548:	a1 05       	cpc	r26, r1
- 54a:	b1 05       	cpc	r27, r1
- 54c:	a0 f4       	brcc	.+40     	; 0x576 <.L21>
+ 592:	8d 85       	ldd	r24, Y+13	; 0x0d
+ 594:	9e 85       	ldd	r25, Y+14	; 0x0e
+ 596:	af 85       	ldd	r26, Y+15	; 0x0f
+ 598:	b8 89       	ldd	r27, Y+16	; 0x10
+ 59a:	80 35       	cpi	r24, 0x50	; 80
+ 59c:	93 4c       	sbci	r25, 0xC3	; 195
+ 59e:	a1 05       	cpc	r26, r1
+ 5a0:	b1 05       	cpc	r27, r1
+ 5a2:	a0 f4       	brcc	.+40     	; 0x5cc <.L21>
 
-0000054e <.L22>:
+000005a4 <.L22>:
 C:/Users/jhoan/Projects/bringup_test/main.c:148 (discriminator 3)
- 54e:	8d 85       	ldd	r24, Y+13	; 0x0d
- 550:	9e 85       	ldd	r25, Y+14	; 0x0e
- 552:	af 85       	ldd	r26, Y+15	; 0x0f
- 554:	b8 89       	ldd	r27, Y+16	; 0x10
- 556:	01 96       	adiw	r24, 0x01	; 1
- 558:	a1 1d       	adc	r26, r1
- 55a:	b1 1d       	adc	r27, r1
- 55c:	8d 87       	std	Y+13, r24	; 0x0d
- 55e:	9e 87       	std	Y+14, r25	; 0x0e
- 560:	af 87       	std	Y+15, r26	; 0x0f
- 562:	b8 8b       	std	Y+16, r27	; 0x10
+ 5a4:	8d 85       	ldd	r24, Y+13	; 0x0d
+ 5a6:	9e 85       	ldd	r25, Y+14	; 0x0e
+ 5a8:	af 85       	ldd	r26, Y+15	; 0x0f
+ 5aa:	b8 89       	ldd	r27, Y+16	; 0x10
+ 5ac:	01 96       	adiw	r24, 0x01	; 1
+ 5ae:	a1 1d       	adc	r26, r1
+ 5b0:	b1 1d       	adc	r27, r1
+ 5b2:	8d 87       	std	Y+13, r24	; 0x0d
+ 5b4:	9e 87       	std	Y+14, r25	; 0x0e
+ 5b6:	af 87       	std	Y+15, r26	; 0x0f
+ 5b8:	b8 8b       	std	Y+16, r27	; 0x10
 
-00000564 <.Loc.101>:
+000005ba <.Loc.101>:
 C:/Users/jhoan/Projects/bringup_test/main.c:148 (discriminator 1)
- 564:	8d 85       	ldd	r24, Y+13	; 0x0d
- 566:	9e 85       	ldd	r25, Y+14	; 0x0e
- 568:	af 85       	ldd	r26, Y+15	; 0x0f
- 56a:	b8 89       	ldd	r27, Y+16	; 0x10
- 56c:	80 35       	cpi	r24, 0x50	; 80
- 56e:	93 4c       	sbci	r25, 0xC3	; 195
- 570:	a1 05       	cpc	r26, r1
- 572:	b1 05       	cpc	r27, r1
- 574:	60 f3       	brcs	.-40     	; 0x54e <.L22>
+ 5ba:	8d 85       	ldd	r24, Y+13	; 0x0d
+ 5bc:	9e 85       	ldd	r25, Y+14	; 0x0e
+ 5be:	af 85       	ldd	r26, Y+15	; 0x0f
+ 5c0:	b8 89       	ldd	r27, Y+16	; 0x10
+ 5c2:	80 35       	cpi	r24, 0x50	; 80
+ 5c4:	93 4c       	sbci	r25, 0xC3	; 195
+ 5c6:	a1 05       	cpc	r26, r1
+ 5c8:	b1 05       	cpc	r27, r1
+ 5ca:	60 f3       	brcs	.-40     	; 0x5a4 <.L22>
 
-00000576 <.L21>:
+000005cc <.L21>:
 C:/Users/jhoan/Projects/bringup_test/main.c:152
     {
         // Simple delay
     }
     bsp_set_user_led(USER_LED_GREEN);
- 576:	82 e0       	ldi	r24, 0x02	; 2
- 578:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 5cc:	82 e0       	ldi	r24, 0x02	; 2
+ 5ce:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-0000057c <.LBB7>:
+000005d2 <.LBB7>:
 C:/Users/jhoan/Projects/bringup_test/main.c:153
     for (volatile uint32_t i = 0U; i < 50000U; i++)
- 57c:	19 86       	std	Y+9, r1	; 0x09
- 57e:	1a 86       	std	Y+10, r1	; 0x0a
- 580:	1b 86       	std	Y+11, r1	; 0x0b
- 582:	1c 86       	std	Y+12, r1	; 0x0c
+ 5d2:	19 86       	std	Y+9, r1	; 0x09
+ 5d4:	1a 86       	std	Y+10, r1	; 0x0a
+ 5d6:	1b 86       	std	Y+11, r1	; 0x0b
+ 5d8:	1c 86       	std	Y+12, r1	; 0x0c
 
-00000584 <.Loc.106>:
+000005da <.Loc.106>:
 C:/Users/jhoan/Projects/bringup_test/main.c:153 (discriminator 1)
- 584:	89 85       	ldd	r24, Y+9	; 0x09
- 586:	9a 85       	ldd	r25, Y+10	; 0x0a
- 588:	ab 85       	ldd	r26, Y+11	; 0x0b
- 58a:	bc 85       	ldd	r27, Y+12	; 0x0c
- 58c:	80 35       	cpi	r24, 0x50	; 80
- 58e:	93 4c       	sbci	r25, 0xC3	; 195
- 590:	a1 05       	cpc	r26, r1
- 592:	b1 05       	cpc	r27, r1
- 594:	a0 f4       	brcc	.+40     	; 0x5be <.L23>
+ 5da:	89 85       	ldd	r24, Y+9	; 0x09
+ 5dc:	9a 85       	ldd	r25, Y+10	; 0x0a
+ 5de:	ab 85       	ldd	r26, Y+11	; 0x0b
+ 5e0:	bc 85       	ldd	r27, Y+12	; 0x0c
+ 5e2:	80 35       	cpi	r24, 0x50	; 80
+ 5e4:	93 4c       	sbci	r25, 0xC3	; 195
+ 5e6:	a1 05       	cpc	r26, r1
+ 5e8:	b1 05       	cpc	r27, r1
+ 5ea:	a0 f4       	brcc	.+40     	; 0x614 <.L23>
 
-00000596 <.L24>:
+000005ec <.L24>:
 C:/Users/jhoan/Projects/bringup_test/main.c:153 (discriminator 3)
- 596:	89 85       	ldd	r24, Y+9	; 0x09
- 598:	9a 85       	ldd	r25, Y+10	; 0x0a
- 59a:	ab 85       	ldd	r26, Y+11	; 0x0b
- 59c:	bc 85       	ldd	r27, Y+12	; 0x0c
- 59e:	01 96       	adiw	r24, 0x01	; 1
- 5a0:	a1 1d       	adc	r26, r1
- 5a2:	b1 1d       	adc	r27, r1
- 5a4:	89 87       	std	Y+9, r24	; 0x09
- 5a6:	9a 87       	std	Y+10, r25	; 0x0a
- 5a8:	ab 87       	std	Y+11, r26	; 0x0b
- 5aa:	bc 87       	std	Y+12, r27	; 0x0c
+ 5ec:	89 85       	ldd	r24, Y+9	; 0x09
+ 5ee:	9a 85       	ldd	r25, Y+10	; 0x0a
+ 5f0:	ab 85       	ldd	r26, Y+11	; 0x0b
+ 5f2:	bc 85       	ldd	r27, Y+12	; 0x0c
+ 5f4:	01 96       	adiw	r24, 0x01	; 1
+ 5f6:	a1 1d       	adc	r26, r1
+ 5f8:	b1 1d       	adc	r27, r1
+ 5fa:	89 87       	std	Y+9, r24	; 0x09
+ 5fc:	9a 87       	std	Y+10, r25	; 0x0a
+ 5fe:	ab 87       	std	Y+11, r26	; 0x0b
+ 600:	bc 87       	std	Y+12, r27	; 0x0c
 
-000005ac <.Loc.109>:
+00000602 <.Loc.109>:
 C:/Users/jhoan/Projects/bringup_test/main.c:153 (discriminator 1)
- 5ac:	89 85       	ldd	r24, Y+9	; 0x09
- 5ae:	9a 85       	ldd	r25, Y+10	; 0x0a
- 5b0:	ab 85       	ldd	r26, Y+11	; 0x0b
- 5b2:	bc 85       	ldd	r27, Y+12	; 0x0c
- 5b4:	80 35       	cpi	r24, 0x50	; 80
- 5b6:	93 4c       	sbci	r25, 0xC3	; 195
- 5b8:	a1 05       	cpc	r26, r1
- 5ba:	b1 05       	cpc	r27, r1
- 5bc:	60 f3       	brcs	.-40     	; 0x596 <.L24>
+ 602:	89 85       	ldd	r24, Y+9	; 0x09
+ 604:	9a 85       	ldd	r25, Y+10	; 0x0a
+ 606:	ab 85       	ldd	r26, Y+11	; 0x0b
+ 608:	bc 85       	ldd	r27, Y+12	; 0x0c
+ 60a:	80 35       	cpi	r24, 0x50	; 80
+ 60c:	93 4c       	sbci	r25, 0xC3	; 195
+ 60e:	a1 05       	cpc	r26, r1
+ 610:	b1 05       	cpc	r27, r1
+ 612:	60 f3       	brcs	.-40     	; 0x5ec <.L24>
 
-000005be <.L23>:
+00000614 <.L23>:
 C:/Users/jhoan/Projects/bringup_test/main.c:157
     {
         // Simple delay
     }
     bsp_set_user_led(USER_LED_BLUE);
- 5be:	83 e0       	ldi	r24, 0x03	; 3
- 5c0:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 614:	83 e0       	ldi	r24, 0x03	; 3
+ 616:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-000005c4 <.LBB8>:
+0000061a <.LBB8>:
 C:/Users/jhoan/Projects/bringup_test/main.c:158
     for (volatile uint32_t i = 0U; i < 50000U; i++)
- 5c4:	1d 82       	std	Y+5, r1	; 0x05
- 5c6:	1e 82       	std	Y+6, r1	; 0x06
- 5c8:	1f 82       	std	Y+7, r1	; 0x07
- 5ca:	18 86       	std	Y+8, r1	; 0x08
+ 61a:	1d 82       	std	Y+5, r1	; 0x05
+ 61c:	1e 82       	std	Y+6, r1	; 0x06
+ 61e:	1f 82       	std	Y+7, r1	; 0x07
+ 620:	18 86       	std	Y+8, r1	; 0x08
 
-000005cc <.Loc.114>:
+00000622 <.Loc.114>:
 C:/Users/jhoan/Projects/bringup_test/main.c:158 (discriminator 1)
- 5cc:	8d 81       	ldd	r24, Y+5	; 0x05
- 5ce:	9e 81       	ldd	r25, Y+6	; 0x06
- 5d0:	af 81       	ldd	r26, Y+7	; 0x07
- 5d2:	b8 85       	ldd	r27, Y+8	; 0x08
- 5d4:	80 35       	cpi	r24, 0x50	; 80
- 5d6:	93 4c       	sbci	r25, 0xC3	; 195
- 5d8:	a1 05       	cpc	r26, r1
- 5da:	b1 05       	cpc	r27, r1
- 5dc:	a0 f4       	brcc	.+40     	; 0x606 <.L25>
+ 622:	8d 81       	ldd	r24, Y+5	; 0x05
+ 624:	9e 81       	ldd	r25, Y+6	; 0x06
+ 626:	af 81       	ldd	r26, Y+7	; 0x07
+ 628:	b8 85       	ldd	r27, Y+8	; 0x08
+ 62a:	80 35       	cpi	r24, 0x50	; 80
+ 62c:	93 4c       	sbci	r25, 0xC3	; 195
+ 62e:	a1 05       	cpc	r26, r1
+ 630:	b1 05       	cpc	r27, r1
+ 632:	a0 f4       	brcc	.+40     	; 0x65c <.L25>
 
-000005de <.L26>:
+00000634 <.L26>:
 C:/Users/jhoan/Projects/bringup_test/main.c:158 (discriminator 3)
- 5de:	8d 81       	ldd	r24, Y+5	; 0x05
- 5e0:	9e 81       	ldd	r25, Y+6	; 0x06
- 5e2:	af 81       	ldd	r26, Y+7	; 0x07
- 5e4:	b8 85       	ldd	r27, Y+8	; 0x08
- 5e6:	01 96       	adiw	r24, 0x01	; 1
- 5e8:	a1 1d       	adc	r26, r1
- 5ea:	b1 1d       	adc	r27, r1
- 5ec:	8d 83       	std	Y+5, r24	; 0x05
- 5ee:	9e 83       	std	Y+6, r25	; 0x06
- 5f0:	af 83       	std	Y+7, r26	; 0x07
- 5f2:	b8 87       	std	Y+8, r27	; 0x08
+ 634:	8d 81       	ldd	r24, Y+5	; 0x05
+ 636:	9e 81       	ldd	r25, Y+6	; 0x06
+ 638:	af 81       	ldd	r26, Y+7	; 0x07
+ 63a:	b8 85       	ldd	r27, Y+8	; 0x08
+ 63c:	01 96       	adiw	r24, 0x01	; 1
+ 63e:	a1 1d       	adc	r26, r1
+ 640:	b1 1d       	adc	r27, r1
+ 642:	8d 83       	std	Y+5, r24	; 0x05
+ 644:	9e 83       	std	Y+6, r25	; 0x06
+ 646:	af 83       	std	Y+7, r26	; 0x07
+ 648:	b8 87       	std	Y+8, r27	; 0x08
 
-000005f4 <.Loc.117>:
+0000064a <.Loc.117>:
 C:/Users/jhoan/Projects/bringup_test/main.c:158 (discriminator 1)
- 5f4:	8d 81       	ldd	r24, Y+5	; 0x05
- 5f6:	9e 81       	ldd	r25, Y+6	; 0x06
- 5f8:	af 81       	ldd	r26, Y+7	; 0x07
- 5fa:	b8 85       	ldd	r27, Y+8	; 0x08
- 5fc:	80 35       	cpi	r24, 0x50	; 80
- 5fe:	93 4c       	sbci	r25, 0xC3	; 195
- 600:	a1 05       	cpc	r26, r1
- 602:	b1 05       	cpc	r27, r1
- 604:	60 f3       	brcs	.-40     	; 0x5de <.L26>
+ 64a:	8d 81       	ldd	r24, Y+5	; 0x05
+ 64c:	9e 81       	ldd	r25, Y+6	; 0x06
+ 64e:	af 81       	ldd	r26, Y+7	; 0x07
+ 650:	b8 85       	ldd	r27, Y+8	; 0x08
+ 652:	80 35       	cpi	r24, 0x50	; 80
+ 654:	93 4c       	sbci	r25, 0xC3	; 195
+ 656:	a1 05       	cpc	r26, r1
+ 658:	b1 05       	cpc	r27, r1
+ 65a:	60 f3       	brcs	.-40     	; 0x634 <.L26>
 
-00000606 <.L25>:
+0000065c <.L25>:
 C:/Users/jhoan/Projects/bringup_test/main.c:162
     {
         // Simple delay
     }
     bsp_set_user_led(USER_LED_OFF);
- 606:	80 e0       	ldi	r24, 0x00	; 0
- 608:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 65c:	80 e0       	ldi	r24, 0x00	; 0
+ 65e:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-0000060c <.LVL40>:
+00000662 <.LVL40>:
 C:/Users/jhoan/Projects/bringup_test/main.c:179
                 led += 1;
             }
@@ -1948,21 +2066,21 @@ C:/Users/jhoan/Projects/bringup_test/main.c:179
             if (heater_temperature_setpoint_c == 200)
             {
                 heater_temperature_setpoint_c = 180;
- 60c:	04 eb       	ldi	r16, 0xB4	; 180
- 60e:	10 e0       	ldi	r17, 0x00	; 0
- 610:	ff 24       	eor	r15, r15
- 612:	f3 94       	inc	r15
- 614:	69 c0       	rjmp	.+210    	; 0x6e8 <.L42>
+ 662:	04 eb       	ldi	r16, 0xB4	; 180
+ 664:	10 e0       	ldi	r17, 0x00	; 0
+ 666:	ff 24       	eor	r15, r15
+ 668:	f3 94       	inc	r15
+ 66a:	6d c0       	rjmp	.+218    	; 0x746 <.L42>
 
-00000616 <.L43>:
- 616:	8f 2d       	mov	r24, r15
- 618:	72 c0       	rjmp	.+228    	; 0x6fe <.L28>
+0000066c <.L43>:
+ 66c:	8f 2d       	mov	r24, r15
+ 66e:	76 c0       	rjmp	.+236    	; 0x75c <.L28>
 
-0000061a <.L52>:
- 61a:	00 93 09 38 	sts	0x3809, r16	; 0x803809 <heater_temperature_setpoint_c>
- 61e:	10 93 0a 38 	sts	0x380A, r17	; 0x80380a <heater_temperature_setpoint_c+0x1>
+00000670 <.L52>:
+ 670:	00 93 09 38 	sts	0x3809, r16	; 0x803809 <heater_temperature_setpoint_c>
+ 674:	10 93 0a 38 	sts	0x380A, r17	; 0x80380a <heater_temperature_setpoint_c+0x1>
 
-00000622 <.L27>:
+00000678 <.L27>:
 C:/Users/jhoan/Projects/bringup_test/main.c:187
             {
                 heater_temperature_setpoint_c += 5;
@@ -1970,29 +2088,29 @@ C:/Users/jhoan/Projects/bringup_test/main.c:187
         }
 
         if (toggle)
- 622:	80 91 1b 38 	lds	r24, 0x381B	; 0x80381b <toggle>
- 626:	81 15       	cp	r24, r1
- 628:	09 f4       	brne	.+2      	; 0x62c <.Loc.124>
+ 678:	80 91 1b 38 	lds	r24, 0x381B	; 0x80381b <toggle>
+ 67c:	81 15       	cp	r24, r1
+ 67e:	09 f4       	brne	.+2      	; 0x682 <.Loc.124>
 
-0000062a <L0^A>:
- 62a:	79 c0       	rjmp	.+242    	; 0x71e <.L30>
+00000680 <L0^A>:
+ 680:	7d c0       	rjmp	.+250    	; 0x77c <.L30>
 
-0000062c <.Loc.124>:
+00000682 <.Loc.124>:
 C:/Users/jhoan/Projects/bringup_test/main.c:189
         {
             bsp_set_user_led(led);
- 62c:	80 91 0b 38 	lds	r24, 0x380B	; 0x80380b <led>
- 630:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 682:	80 91 0b 38 	lds	r24, 0x380B	; 0x80380b <led>
+ 686:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-00000634 <.LVL41>:
+0000068a <.LVL41>:
 C:/Users/jhoan/Projects/bringup_test/main.c:190
             toggle = false;
- 634:	80 e0       	ldi	r24, 0x00	; 0
+ 68a:	80 e0       	ldi	r24, 0x00	; 0
 
-00000636 <.L31>:
- 636:	80 93 1b 38 	sts	0x381B, r24	; 0x80381b <toggle>
+0000068c <.L31>:
+ 68c:	80 93 1b 38 	sts	0x381B, r24	; 0x80381b <toggle>
 
-0000063a <.Loc.127>:
+00000690 <.Loc.127>:
 C:/Users/jhoan/Projects/bringup_test/main.c:198
         {
             bsp_set_user_led(USER_LED_OFF);
@@ -2000,23 +2118,23 @@ C:/Users/jhoan/Projects/bringup_test/main.c:198
         }
 
         adc_status = bsp_request_battery_voltage_sensor_measurement();
- 63a:	0e 94 f8 00 	call	0x1f0	; 0x1f0 <bsp_request_battery_voltage_sensor_measurement>
+ 690:	0e 94 23 01 	call	0x246	; 0x246 <bsp_request_battery_voltage_sensor_measurement>
 
-0000063e <.LVL42>:
+00000694 <.LVL42>:
 C:/Users/jhoan/Projects/bringup_test/main.c:198 (discriminator 1)
- 63e:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 694:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000642 <.Loc.130>:
+00000698 <.Loc.130>:
 C:/Users/jhoan/Projects/bringup_test/main.c:200
 
         if (adc_status == BSP_STATUS_OK)
- 642:	81 15       	cp	r24, r1
- 644:	09 f4       	brne	.+2      	; 0x648 <.L32>
+ 698:	81 15       	cp	r24, r1
+ 69a:	09 f4       	brne	.+2      	; 0x69e <.L32>
 
-00000646 <L0^A>:
- 646:	6f c0       	rjmp	.+222    	; 0x726 <.L33>
+0000069c <L0^A>:
+ 69c:	73 c0       	rjmp	.+230    	; 0x784 <.L33>
 
-00000648 <.L32>:
+0000069e <.L32>:
 C:/Users/jhoan/Projects/bringup_test/main.c:208
             {
                 adc_status = bsp_get_battery_voltage_sensor_measurement(&battery_voltage_voltage_mv);
@@ -2024,23 +2142,23 @@ C:/Users/jhoan/Projects/bringup_test/main.c:208
         }
 
         adc_status = bsp_request_battery_temperature_sensor_measurement();
- 648:	0e 94 26 01 	call	0x24c	; 0x24c <bsp_request_battery_temperature_sensor_measurement>
+ 69e:	0e 94 51 01 	call	0x2a2	; 0x2a2 <bsp_request_battery_temperature_sensor_measurement>
 
-0000064c <.LVL43>:
+000006a2 <.LVL43>:
 C:/Users/jhoan/Projects/bringup_test/main.c:208 (discriminator 1)
- 64c:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 6a2:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000650 <.Loc.135>:
+000006a6 <.Loc.135>:
 C:/Users/jhoan/Projects/bringup_test/main.c:210
 
         if (adc_status == BSP_STATUS_OK)
- 650:	81 15       	cp	r24, r1
- 652:	09 f4       	brne	.+2      	; 0x656 <.L34>
+ 6a6:	81 15       	cp	r24, r1
+ 6a8:	09 f4       	brne	.+2      	; 0x6ac <.L34>
 
-00000654 <L0^A>:
- 654:	71 c0       	rjmp	.+226    	; 0x738 <.L35>
+000006aa <L0^A>:
+ 6aa:	75 c0       	rjmp	.+234    	; 0x796 <.L35>
 
-00000656 <.L34>:
+000006ac <.L34>:
 C:/Users/jhoan/Projects/bringup_test/main.c:218
             {
                 adc_status = bsp_get_battery_temperature_sensor_measurement(&battery_temperature_voltage_mv);
@@ -2048,23 +2166,23 @@ C:/Users/jhoan/Projects/bringup_test/main.c:218
         }
 
         adc_status = bsp_request_heater_temperature_sensor_measurement();
- 656:	0e 94 54 01 	call	0x2a8	; 0x2a8 <bsp_request_heater_temperature_sensor_measurement>
+ 6ac:	0e 94 7f 01 	call	0x2fe	; 0x2fe <bsp_request_heater_temperature_sensor_measurement>
 
-0000065a <.LVL44>:
+000006b0 <.LVL44>:
 C:/Users/jhoan/Projects/bringup_test/main.c:218 (discriminator 1)
- 65a:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 6b0:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-0000065e <.Loc.140>:
+000006b4 <.Loc.140>:
 C:/Users/jhoan/Projects/bringup_test/main.c:220
 
         if (adc_status == BSP_STATUS_OK)
- 65e:	81 15       	cp	r24, r1
- 660:	09 f4       	brne	.+2      	; 0x664 <.L36>
+ 6b4:	81 15       	cp	r24, r1
+ 6b6:	09 f4       	brne	.+2      	; 0x6ba <.L36>
 
-00000662 <L0^A>:
- 662:	73 c0       	rjmp	.+230    	; 0x74a <.L37>
+000006b8 <L0^A>:
+ 6b8:	77 c0       	rjmp	.+238    	; 0x7a8 <.L37>
 
-00000664 <.L36>:
+000006ba <.L36>:
 C:/Users/jhoan/Projects/bringup_test/main.c:228
             {
                 adc_status = bsp_get_heater_temperature_sensor_measurement(&heater_temperature_voltage_mv);
@@ -2072,23 +2190,23 @@ C:/Users/jhoan/Projects/bringup_test/main.c:228
         }
 
         adc_status = bsp_request_heater_current_sensor_measurement();
- 664:	0e 94 82 01 	call	0x304	; 0x304 <bsp_request_heater_current_sensor_measurement>
+ 6ba:	0e 94 ad 01 	call	0x35a	; 0x35a <bsp_request_heater_current_sensor_measurement>
 
-00000668 <.LVL45>:
+000006be <.LVL45>:
 C:/Users/jhoan/Projects/bringup_test/main.c:228 (discriminator 1)
- 668:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 6be:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-0000066c <.Loc.145>:
+000006c2 <.Loc.145>:
 C:/Users/jhoan/Projects/bringup_test/main.c:230
 
         if (adc_status == BSP_STATUS_OK)
- 66c:	81 15       	cp	r24, r1
- 66e:	09 f4       	brne	.+2      	; 0x672 <.L38>
+ 6c2:	81 15       	cp	r24, r1
+ 6c4:	09 f4       	brne	.+2      	; 0x6c8 <.L38>
 
-00000670 <L0^A>:
- 670:	75 c0       	rjmp	.+234    	; 0x75c <.L39>
+000006c6 <L0^A>:
+ 6c6:	79 c0       	rjmp	.+242    	; 0x7ba <.L39>
 
-00000672 <.L38>:
+000006c8 <.L38>:
 C:/Users/jhoan/Projects/bringup_test/main.c:238
             {
                 adc_status = bsp_get_heater_current_sensor_measurement(&heater_current_voltage_mv);
@@ -2096,545 +2214,553 @@ C:/Users/jhoan/Projects/bringup_test/main.c:238
         }
 
         heater_temperature_c = voltage_to_temperature(sensor_config, heater_temperature_voltage_mv);
- 672:	60 91 12 38 	lds	r22, 0x3812	; 0x803812 <heater_temperature_voltage_mv>
- 676:	70 91 13 38 	lds	r23, 0x3813	; 0x803813 <heater_temperature_voltage_mv+0x1>
- 67a:	80 91 14 38 	lds	r24, 0x3814	; 0x803814 <sensor_config>
- 67e:	90 91 15 38 	lds	r25, 0x3815	; 0x803815 <sensor_config+0x1>
- 682:	0e 94 b3 01 	call	0x366	; 0x366 <voltage_to_temperature>
+ 6c8:	60 91 12 38 	lds	r22, 0x3812	; 0x803812 <heater_temperature_voltage_mv>
+ 6cc:	70 91 13 38 	lds	r23, 0x3813	; 0x803813 <heater_temperature_voltage_mv+0x1>
+ 6d0:	80 91 14 38 	lds	r24, 0x3814	; 0x803814 <sensor_config>
+ 6d4:	90 91 15 38 	lds	r25, 0x3815	; 0x803815 <sensor_config+0x1>
+ 6d8:	0e 94 de 01 	call	0x3bc	; 0x3bc <voltage_to_temperature>
 
-00000686 <.LVL46>:
+000006dc <.LVL46>:
 C:/Users/jhoan/Projects/bringup_test/main.c:238 (discriminator 1)
- 686:	80 93 10 38 	sts	0x3810, r24	; 0x803810 <heater_temperature_c>
- 68a:	90 93 11 38 	sts	0x3811, r25	; 0x803811 <heater_temperature_c+0x1>
+ 6dc:	80 93 10 38 	sts	0x3810, r24	; 0x803810 <heater_temperature_c>
+ 6e0:	90 93 11 38 	sts	0x3811, r25	; 0x803811 <heater_temperature_c+0x1>
 
-0000068e <.Loc.150>:
+000006e4 <.Loc.150>:
 C:/Users/jhoan/Projects/bringup_test/main.c:242
 
         //control_on_off(heater_temperature_c);
 
         heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
- 68e:	60 91 09 38 	lds	r22, 0x3809	; 0x803809 <heater_temperature_setpoint_c>
- 692:	70 91 0a 38 	lds	r23, 0x380A	; 0x80380a <heater_temperature_setpoint_c+0x1>
- 696:	42 e3       	ldi	r20, 0x32	; 50
- 698:	0e 94 5b 02 	call	0x4b6	; 0x4b6 <calculate_heater_duty_cycle>
+ 6e4:	60 91 09 38 	lds	r22, 0x3809	; 0x803809 <heater_temperature_setpoint_c>
+ 6e8:	70 91 0a 38 	lds	r23, 0x380A	; 0x80380a <heater_temperature_setpoint_c+0x1>
+ 6ec:	42 e3       	ldi	r20, 0x32	; 50
+ 6ee:	0e 94 86 02 	call	0x50c	; 0x50c <calculate_heater_duty_cycle>
 
-0000069c <.LVL47>:
+000006f2 <.LVL47>:
 C:/Users/jhoan/Projects/bringup_test/main.c:242 (discriminator 1)
- 69c:	80 93 0f 38 	sts	0x380F, r24	; 0x80380f <heater_duty_cycle>
+ 6f2:	80 93 0f 38 	sts	0x380F, r24	; 0x80380f <heater_duty_cycle>
 
-000006a0 <.Loc.153>:
+000006f6 <.Loc.153>:
 C:/Users/jhoan/Projects/bringup_test/main.c:244
         //bsp_set_heater_duty_cycle(heater_duty_cycle);
-        bsp_set_heater_duty_cycle(50U);
- 6a0:	82 e3       	ldi	r24, 0x32	; 50
- 6a2:	0e 94 e4 00 	call	0x1c8	; 0x1c8 <bsp_set_heater_duty_cycle>
+        bsp_set_heater_duty_cycle(10U);
+ 6f6:	8a e0       	ldi	r24, 0x0A	; 10
+ 6f8:	0e 94 e4 00 	call	0x1c8	; 0x1c8 <bsp_set_heater_duty_cycle>
 
-000006a6 <.LBB9>:
+000006fc <.LVL48>:
 C:/Users/jhoan/Projects/bringup_test/main.c:247
         //bsp_turn_on_heater();
 
+        bsp_set_pump(PUMP_REVERSE, 100U);
+ 6fc:	64 e6       	ldi	r22, 0x64	; 100
+ 6fe:	82 e0       	ldi	r24, 0x02	; 2
+ 700:	0e 94 f8 00 	call	0x1f0	; 0x1f0 <bsp_set_pump>
+
+00000704 <.LBB9>:
+C:/Users/jhoan/Projects/bringup_test/main.c:249
+
         for (volatile uint32_t i = 0U; i < 100000U; i++) // 1s
- 6a6:	19 82       	std	Y+1, r1	; 0x01
- 6a8:	1a 82       	std	Y+2, r1	; 0x02
- 6aa:	1b 82       	std	Y+3, r1	; 0x03
- 6ac:	1c 82       	std	Y+4, r1	; 0x04
+ 704:	19 82       	std	Y+1, r1	; 0x01
+ 706:	1a 82       	std	Y+2, r1	; 0x02
+ 708:	1b 82       	std	Y+3, r1	; 0x03
+ 70a:	1c 82       	std	Y+4, r1	; 0x04
 
-000006ae <.Loc.157>:
-C:/Users/jhoan/Projects/bringup_test/main.c:247 (discriminator 1)
- 6ae:	89 81       	ldd	r24, Y+1	; 0x01
- 6b0:	9a 81       	ldd	r25, Y+2	; 0x02
- 6b2:	ab 81       	ldd	r26, Y+3	; 0x03
- 6b4:	bc 81       	ldd	r27, Y+4	; 0x04
- 6b6:	80 3a       	cpi	r24, 0xA0	; 160
- 6b8:	96 48       	sbci	r25, 0x86	; 134
- 6ba:	a1 40       	sbci	r26, 0x01	; 1
- 6bc:	b1 05       	cpc	r27, r1
- 6be:	a0 f4       	brcc	.+40     	; 0x6e8 <.L42>
+0000070c <.Loc.158>:
+C:/Users/jhoan/Projects/bringup_test/main.c:249 (discriminator 1)
+ 70c:	89 81       	ldd	r24, Y+1	; 0x01
+ 70e:	9a 81       	ldd	r25, Y+2	; 0x02
+ 710:	ab 81       	ldd	r26, Y+3	; 0x03
+ 712:	bc 81       	ldd	r27, Y+4	; 0x04
+ 714:	80 3a       	cpi	r24, 0xA0	; 160
+ 716:	96 48       	sbci	r25, 0x86	; 134
+ 718:	a1 40       	sbci	r26, 0x01	; 1
+ 71a:	b1 05       	cpc	r27, r1
+ 71c:	a0 f4       	brcc	.+40     	; 0x746 <.L42>
 
-000006c0 <.L41>:
-C:/Users/jhoan/Projects/bringup_test/main.c:247 (discriminator 3)
- 6c0:	89 81       	ldd	r24, Y+1	; 0x01
- 6c2:	9a 81       	ldd	r25, Y+2	; 0x02
- 6c4:	ab 81       	ldd	r26, Y+3	; 0x03
- 6c6:	bc 81       	ldd	r27, Y+4	; 0x04
- 6c8:	01 96       	adiw	r24, 0x01	; 1
- 6ca:	a1 1d       	adc	r26, r1
- 6cc:	b1 1d       	adc	r27, r1
- 6ce:	89 83       	std	Y+1, r24	; 0x01
- 6d0:	9a 83       	std	Y+2, r25	; 0x02
- 6d2:	ab 83       	std	Y+3, r26	; 0x03
- 6d4:	bc 83       	std	Y+4, r27	; 0x04
+0000071e <.L41>:
+C:/Users/jhoan/Projects/bringup_test/main.c:249 (discriminator 3)
+ 71e:	89 81       	ldd	r24, Y+1	; 0x01
+ 720:	9a 81       	ldd	r25, Y+2	; 0x02
+ 722:	ab 81       	ldd	r26, Y+3	; 0x03
+ 724:	bc 81       	ldd	r27, Y+4	; 0x04
+ 726:	01 96       	adiw	r24, 0x01	; 1
+ 728:	a1 1d       	adc	r26, r1
+ 72a:	b1 1d       	adc	r27, r1
+ 72c:	89 83       	std	Y+1, r24	; 0x01
+ 72e:	9a 83       	std	Y+2, r25	; 0x02
+ 730:	ab 83       	std	Y+3, r26	; 0x03
+ 732:	bc 83       	std	Y+4, r27	; 0x04
 
-000006d6 <.Loc.160>:
-C:/Users/jhoan/Projects/bringup_test/main.c:247 (discriminator 1)
- 6d6:	89 81       	ldd	r24, Y+1	; 0x01
- 6d8:	9a 81       	ldd	r25, Y+2	; 0x02
- 6da:	ab 81       	ldd	r26, Y+3	; 0x03
- 6dc:	bc 81       	ldd	r27, Y+4	; 0x04
- 6de:	80 3a       	cpi	r24, 0xA0	; 160
- 6e0:	96 48       	sbci	r25, 0x86	; 134
- 6e2:	a1 40       	sbci	r26, 0x01	; 1
- 6e4:	b1 05       	cpc	r27, r1
- 6e6:	60 f3       	brcs	.-40     	; 0x6c0 <.L41>
+00000734 <.Loc.161>:
+C:/Users/jhoan/Projects/bringup_test/main.c:249 (discriminator 1)
+ 734:	89 81       	ldd	r24, Y+1	; 0x01
+ 736:	9a 81       	ldd	r25, Y+2	; 0x02
+ 738:	ab 81       	ldd	r26, Y+3	; 0x03
+ 73a:	bc 81       	ldd	r27, Y+4	; 0x04
+ 73c:	80 3a       	cpi	r24, 0xA0	; 160
+ 73e:	96 48       	sbci	r25, 0x86	; 134
+ 740:	a1 40       	sbci	r26, 0x01	; 1
+ 742:	b1 05       	cpc	r27, r1
+ 744:	60 f3       	brcs	.-40     	; 0x71e <.L41>
 
-000006e8 <.L42>:
+00000746 <.L42>:
 C:/Users/jhoan/Projects/bringup_test/main.c:166
         if (bsp_get_trigger_state())
- 6e8:	0e 94 de 00 	call	0x1bc	; 0x1bc <bsp_get_trigger_state>
+ 746:	0e 94 de 00 	call	0x1bc	; 0x1bc <bsp_get_trigger_state>
 
-000006ec <.LVL49>:
+0000074a <.LVL50>:
 C:/Users/jhoan/Projects/bringup_test/main.c:166 (discriminator 1)
- 6ec:	81 15       	cp	r24, r1
- 6ee:	09 f4       	brne	.+2      	; 0x6f2 <.Loc.165>
+ 74a:	81 15       	cp	r24, r1
+ 74c:	09 f4       	brne	.+2      	; 0x750 <.Loc.166>
 
-000006f0 <L0^A>:
- 6f0:	98 cf       	rjmp	.-208    	; 0x622 <.L27>
+0000074e <L0^A>:
+ 74e:	94 cf       	rjmp	.-216    	; 0x678 <.L27>
 
-000006f2 <.Loc.165>:
+00000750 <.Loc.166>:
 C:/Users/jhoan/Projects/bringup_test/main.c:168
             if (led == 3)
- 6f2:	80 91 0b 38 	lds	r24, 0x380B	; 0x80380b <led>
+ 750:	80 91 0b 38 	lds	r24, 0x380B	; 0x80380b <led>
 
-000006f6 <.Loc.167>:
- 6f6:	83 30       	cpi	r24, 0x03	; 3
- 6f8:	09 f4       	brne	.+2      	; 0x6fc <.Loc.168>
+00000754 <.Loc.168>:
+ 754:	83 30       	cpi	r24, 0x03	; 3
+ 756:	09 f4       	brne	.+2      	; 0x75a <.Loc.169>
 
-000006fa <L0^A>:
- 6fa:	8d cf       	rjmp	.-230    	; 0x616 <.L43>
+00000758 <L0^A>:
+ 758:	89 cf       	rjmp	.-238    	; 0x66c <.L43>
 
-000006fc <.Loc.168>:
+0000075a <.Loc.169>:
 C:/Users/jhoan/Projects/bringup_test/main.c:174
                 led += 1;
- 6fc:	8f 5f       	subi	r24, 0xFF	; 255
+ 75a:	8f 5f       	subi	r24, 0xFF	; 255
 
-000006fe <.L28>:
+0000075c <.L28>:
 C:/Users/jhoan/Projects/bringup_test/main.c:170
                 led = 1;
- 6fe:	80 93 0b 38 	sts	0x380B, r24	; 0x80380b <led>
+ 75c:	80 93 0b 38 	sts	0x380B, r24	; 0x80380b <led>
 
-00000702 <.Loc.171>:
+00000760 <.Loc.172>:
 C:/Users/jhoan/Projects/bringup_test/main.c:177
             if (heater_temperature_setpoint_c == 200)
- 702:	80 91 09 38 	lds	r24, 0x3809	; 0x803809 <heater_temperature_setpoint_c>
- 706:	90 91 0a 38 	lds	r25, 0x380A	; 0x80380a <heater_temperature_setpoint_c+0x1>
+ 760:	80 91 09 38 	lds	r24, 0x3809	; 0x803809 <heater_temperature_setpoint_c>
+ 764:	90 91 0a 38 	lds	r25, 0x380A	; 0x80380a <heater_temperature_setpoint_c+0x1>
 
-0000070a <.Loc.173>:
- 70a:	88 3c       	cpi	r24, 0xC8	; 200
- 70c:	91 05       	cpc	r25, r1
- 70e:	09 f4       	brne	.+2      	; 0x712 <.Loc.174>
+00000768 <.Loc.174>:
+ 768:	88 3c       	cpi	r24, 0xC8	; 200
+ 76a:	91 05       	cpc	r25, r1
+ 76c:	09 f4       	brne	.+2      	; 0x770 <.Loc.175>
 
-00000710 <L0^A>:
- 710:	84 cf       	rjmp	.-248    	; 0x61a <.L52>
+0000076e <L0^A>:
+ 76e:	80 cf       	rjmp	.-256    	; 0x670 <.L52>
 
-00000712 <.Loc.174>:
+00000770 <.Loc.175>:
 C:/Users/jhoan/Projects/bringup_test/main.c:183
                 heater_temperature_setpoint_c += 5;
- 712:	05 96       	adiw	r24, 0x05	; 5
- 714:	80 93 09 38 	sts	0x3809, r24	; 0x803809 <heater_temperature_setpoint_c>
- 718:	90 93 0a 38 	sts	0x380A, r25	; 0x80380a <heater_temperature_setpoint_c+0x1>
- 71c:	82 cf       	rjmp	.-252    	; 0x622 <.L27>
+ 770:	05 96       	adiw	r24, 0x05	; 5
+ 772:	80 93 09 38 	sts	0x3809, r24	; 0x803809 <heater_temperature_setpoint_c>
+ 776:	90 93 0a 38 	sts	0x380A, r25	; 0x80380a <heater_temperature_setpoint_c+0x1>
+ 77a:	7e cf       	rjmp	.-260    	; 0x678 <.L27>
 
-0000071e <.L30>:
+0000077c <.L30>:
 C:/Users/jhoan/Projects/bringup_test/main.c:194
             bsp_set_user_led(USER_LED_OFF);
- 71e:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
+ 77c:	0e 94 b5 00 	call	0x16a	; 0x16a <bsp_set_user_led>
 
-00000722 <.LVL50>:
- 722:	8f 2d       	mov	r24, r15
- 724:	88 cf       	rjmp	.-240    	; 0x636 <.L31>
+00000780 <.LVL51>:
+ 780:	8f 2d       	mov	r24, r15
+ 782:	84 cf       	rjmp	.-248    	; 0x68c <.L31>
 
-00000726 <.L33>:
+00000784 <.L33>:
 C:/Users/jhoan/Projects/bringup_test/main.c:204
                 adc_status = bsp_get_battery_voltage_sensor_measurement(&battery_voltage_voltage_mv);
- 726:	88 e1       	ldi	r24, 0x18	; 24
- 728:	98 e3       	ldi	r25, 0x38	; 56
- 72a:	0e 94 fc 00 	call	0x1f8	; 0x1f8 <bsp_get_battery_voltage_sensor_measurement>
+ 784:	88 e1       	ldi	r24, 0x18	; 24
+ 786:	98 e3       	ldi	r25, 0x38	; 56
+ 788:	0e 94 27 01 	call	0x24e	; 0x24e <bsp_get_battery_voltage_sensor_measurement>
 
-0000072e <.LVL51>:
+0000078c <.LVL52>:
 C:/Users/jhoan/Projects/bringup_test/main.c:204 (discriminator 1)
- 72e:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 78c:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000732 <.Loc.183>:
+00000790 <.Loc.184>:
 C:/Users/jhoan/Projects/bringup_test/main.c:205 (discriminator 1)
             } while (adc_status != BSP_STATUS_OK);
- 732:	81 11       	cpse	r24, r1
- 734:	f8 cf       	rjmp	.-16     	; 0x726 <.L33>
- 736:	88 cf       	rjmp	.-240    	; 0x648 <.L32>
+ 790:	81 11       	cpse	r24, r1
+ 792:	f8 cf       	rjmp	.-16     	; 0x784 <.L33>
+ 794:	84 cf       	rjmp	.-248    	; 0x69e <.L32>
 
-00000738 <.L35>:
+00000796 <.L35>:
 C:/Users/jhoan/Projects/bringup_test/main.c:214
                 adc_status = bsp_get_battery_temperature_sensor_measurement(&battery_temperature_voltage_mv);
- 738:	86 e1       	ldi	r24, 0x16	; 22
- 73a:	98 e3       	ldi	r25, 0x38	; 56
- 73c:	0e 94 2a 01 	call	0x254	; 0x254 <bsp_get_battery_temperature_sensor_measurement>
+ 796:	86 e1       	ldi	r24, 0x16	; 22
+ 798:	98 e3       	ldi	r25, 0x38	; 56
+ 79a:	0e 94 55 01 	call	0x2aa	; 0x2aa <bsp_get_battery_temperature_sensor_measurement>
 
-00000740 <.LVL52>:
+0000079e <.LVL53>:
 C:/Users/jhoan/Projects/bringup_test/main.c:214 (discriminator 1)
- 740:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 79e:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000744 <.Loc.188>:
+000007a2 <.Loc.189>:
 C:/Users/jhoan/Projects/bringup_test/main.c:215 (discriminator 1)
             } while (adc_status != BSP_STATUS_OK);
- 744:	81 11       	cpse	r24, r1
- 746:	f8 cf       	rjmp	.-16     	; 0x738 <.L35>
- 748:	86 cf       	rjmp	.-244    	; 0x656 <.L34>
+ 7a2:	81 11       	cpse	r24, r1
+ 7a4:	f8 cf       	rjmp	.-16     	; 0x796 <.L35>
+ 7a6:	82 cf       	rjmp	.-252    	; 0x6ac <.L34>
 
-0000074a <.L37>:
+000007a8 <.L37>:
 C:/Users/jhoan/Projects/bringup_test/main.c:224
                 adc_status = bsp_get_heater_temperature_sensor_measurement(&heater_temperature_voltage_mv);
- 74a:	82 e1       	ldi	r24, 0x12	; 18
- 74c:	98 e3       	ldi	r25, 0x38	; 56
- 74e:	0e 94 58 01 	call	0x2b0	; 0x2b0 <bsp_get_heater_temperature_sensor_measurement>
+ 7a8:	82 e1       	ldi	r24, 0x12	; 18
+ 7aa:	98 e3       	ldi	r25, 0x38	; 56
+ 7ac:	0e 94 83 01 	call	0x306	; 0x306 <bsp_get_heater_temperature_sensor_measurement>
 
-00000752 <.LVL53>:
+000007b0 <.LVL54>:
 C:/Users/jhoan/Projects/bringup_test/main.c:224 (discriminator 1)
- 752:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 7b0:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000756 <.Loc.193>:
+000007b4 <.Loc.194>:
 C:/Users/jhoan/Projects/bringup_test/main.c:225 (discriminator 1)
             } while (adc_status != BSP_STATUS_OK);
- 756:	81 11       	cpse	r24, r1
- 758:	f8 cf       	rjmp	.-16     	; 0x74a <.L37>
- 75a:	84 cf       	rjmp	.-248    	; 0x664 <.L36>
+ 7b4:	81 11       	cpse	r24, r1
+ 7b6:	f8 cf       	rjmp	.-16     	; 0x7a8 <.L37>
+ 7b8:	80 cf       	rjmp	.-256    	; 0x6ba <.L36>
 
-0000075c <.L39>:
+000007ba <.L39>:
 C:/Users/jhoan/Projects/bringup_test/main.c:234
                 adc_status = bsp_get_heater_current_sensor_measurement(&heater_current_voltage_mv);
- 75c:	8d e0       	ldi	r24, 0x0D	; 13
- 75e:	98 e3       	ldi	r25, 0x38	; 56
- 760:	0e 94 86 01 	call	0x30c	; 0x30c <bsp_get_heater_current_sensor_measurement>
+ 7ba:	8d e0       	ldi	r24, 0x0D	; 13
+ 7bc:	98 e3       	ldi	r25, 0x38	; 56
+ 7be:	0e 94 b1 01 	call	0x362	; 0x362 <bsp_get_heater_current_sensor_measurement>
 
-00000764 <.LVL54>:
+000007c2 <.LVL55>:
 C:/Users/jhoan/Projects/bringup_test/main.c:234 (discriminator 1)
- 764:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
+ 7c2:	80 93 1a 38 	sts	0x381A, r24	; 0x80381a <adc_status>
 
-00000768 <.Loc.198>:
+000007c6 <.Loc.199>:
 C:/Users/jhoan/Projects/bringup_test/main.c:235 (discriminator 1)
             } while (adc_status != BSP_STATUS_OK);
- 768:	81 11       	cpse	r24, r1
- 76a:	f8 cf       	rjmp	.-16     	; 0x75c <.L39>
- 76c:	82 cf       	rjmp	.-252    	; 0x672 <.L38>
+ 7c6:	81 11       	cpse	r24, r1
+ 7c8:	f8 cf       	rjmp	.-16     	; 0x7ba <.L39>
+ 7ca:	7e cf       	rjmp	.-260    	; 0x6c8 <.L38>
 
-0000076e <__umulhisi3>:
+000007cc <__umulhisi3>:
 L0^A():
- 76e:	a2 9f       	mul	r26, r18
+ 7cc:	a2 9f       	mul	r26, r18
 
-00000770 <.Loc.1>:
+000007ce <.Loc.1>:
 .Loc.1():
- 770:	b0 01       	movw	r22, r0
+ 7ce:	b0 01       	movw	r22, r0
 
-00000772 <.Loc.2>:
+000007d0 <.Loc.2>:
 .Loc.2():
- 772:	b3 9f       	mul	r27, r19
+ 7d0:	b3 9f       	mul	r27, r19
 
-00000774 <.Loc.3>:
+000007d2 <.Loc.3>:
 .Loc.3():
- 774:	c0 01       	movw	r24, r0
+ 7d2:	c0 01       	movw	r24, r0
 
-00000776 <.Loc.4>:
+000007d4 <.Loc.4>:
 .Loc.4():
- 776:	a3 9f       	mul	r26, r19
+ 7d4:	a3 9f       	mul	r26, r19
 
-00000778 <.Loc.5>:
+000007d6 <.Loc.5>:
 .Loc.5():
- 778:	70 0d       	add	r23, r0
+ 7d6:	70 0d       	add	r23, r0
 
-0000077a <.Loc.6>:
+000007d8 <.Loc.6>:
 .Loc.6():
- 77a:	81 1d       	adc	r24, r1
+ 7d8:	81 1d       	adc	r24, r1
 
-0000077c <.Loc.7>:
+000007da <.Loc.7>:
 .Loc.7():
- 77c:	11 24       	eor	r1, r1
+ 7da:	11 24       	eor	r1, r1
 
-0000077e <.Loc.8>:
+000007dc <.Loc.8>:
 .Loc.8():
- 77e:	91 1d       	adc	r25, r1
+ 7dc:	91 1d       	adc	r25, r1
 
-00000780 <.Loc.9>:
+000007de <.Loc.9>:
 .Loc.9():
- 780:	b2 9f       	mul	r27, r18
+ 7de:	b2 9f       	mul	r27, r18
 
-00000782 <.Loc.10>:
+000007e0 <.Loc.10>:
 .Loc.10():
- 782:	70 0d       	add	r23, r0
+ 7e0:	70 0d       	add	r23, r0
 
-00000784 <.Loc.11>:
+000007e2 <.Loc.11>:
 .Loc.11():
- 784:	81 1d       	adc	r24, r1
+ 7e2:	81 1d       	adc	r24, r1
 
-00000786 <.Loc.12>:
+000007e4 <.Loc.12>:
 .Loc.12():
- 786:	11 24       	eor	r1, r1
+ 7e4:	11 24       	eor	r1, r1
 
-00000788 <.Loc.13>:
+000007e6 <.Loc.13>:
 .Loc.13():
- 788:	91 1d       	adc	r25, r1
+ 7e6:	91 1d       	adc	r25, r1
 
-0000078a <.Loc.14>:
+000007e8 <.Loc.14>:
 .Loc.14():
- 78a:	08 95       	ret
+ 7e8:	08 95       	ret
 
-0000078c <__udivmodhi4>:
+000007ea <__udivmodhi4>:
 L0^A():
- 78c:	aa 1b       	sub	r26, r26
+ 7ea:	aa 1b       	sub	r26, r26
 
-0000078e <.Loc.1>:
+000007ec <.Loc.1>:
 .Loc.1():
- 78e:	bb 1b       	sub	r27, r27
+ 7ec:	bb 1b       	sub	r27, r27
 
-00000790 <.Loc.2>:
+000007ee <.Loc.2>:
 .Loc.2():
- 790:	51 e1       	ldi	r21, 0x11	; 17
+ 7ee:	51 e1       	ldi	r21, 0x11	; 17
 
-00000792 <.Loc.3>:
+000007f0 <.Loc.3>:
 .Loc.3():
- 792:	07 c0       	rjmp	.+14     	; 0x7a2 <__udivmodhi4_ep>
+ 7f0:	07 c0       	rjmp	.+14     	; 0x800 <__udivmodhi4_ep>
 
-00000794 <__udivmodhi4_loop>:
+000007f2 <__udivmodhi4_loop>:
 __udivmodhi4_loop():
- 794:	aa 1f       	adc	r26, r26
+ 7f2:	aa 1f       	adc	r26, r26
 
-00000796 <.Loc.5>:
+000007f4 <.Loc.5>:
 .Loc.5():
- 796:	bb 1f       	adc	r27, r27
+ 7f4:	bb 1f       	adc	r27, r27
 
-00000798 <.Loc.6>:
+000007f6 <.Loc.6>:
 .Loc.6():
- 798:	a6 17       	cp	r26, r22
+ 7f6:	a6 17       	cp	r26, r22
 
-0000079a <.Loc.7>:
+000007f8 <.Loc.7>:
 .Loc.7():
- 79a:	b7 07       	cpc	r27, r23
+ 7f8:	b7 07       	cpc	r27, r23
 
-0000079c <.Loc.8>:
+000007fa <.Loc.8>:
 .Loc.8():
- 79c:	10 f0       	brcs	.+4      	; 0x7a2 <__udivmodhi4_ep>
+ 7fa:	10 f0       	brcs	.+4      	; 0x800 <__udivmodhi4_ep>
 
-0000079e <.Loc.9>:
+000007fc <.Loc.9>:
 .Loc.9():
- 79e:	a6 1b       	sub	r26, r22
+ 7fc:	a6 1b       	sub	r26, r22
 
-000007a0 <.Loc.10>:
+000007fe <.Loc.10>:
 .Loc.10():
- 7a0:	b7 0b       	sbc	r27, r23
+ 7fe:	b7 0b       	sbc	r27, r23
 
-000007a2 <__udivmodhi4_ep>:
+00000800 <__udivmodhi4_ep>:
 __udivmodhi4_ep():
- 7a2:	88 1f       	adc	r24, r24
+ 800:	88 1f       	adc	r24, r24
 
-000007a4 <.Loc.12>:
+00000802 <.Loc.12>:
 .Loc.12():
- 7a4:	99 1f       	adc	r25, r25
+ 802:	99 1f       	adc	r25, r25
 
-000007a6 <.Loc.13>:
+00000804 <.Loc.13>:
 .Loc.13():
- 7a6:	5a 95       	dec	r21
+ 804:	5a 95       	dec	r21
 
-000007a8 <.Loc.14>:
+00000806 <.Loc.14>:
 .Loc.14():
- 7a8:	a9 f7       	brne	.-22     	; 0x794 <__udivmodhi4_loop>
+ 806:	a9 f7       	brne	.-22     	; 0x7f2 <__udivmodhi4_loop>
 
-000007aa <.Loc.15>:
+00000808 <.Loc.15>:
 .Loc.15():
- 7aa:	80 95       	com	r24
+ 808:	80 95       	com	r24
 
-000007ac <.Loc.16>:
+0000080a <.Loc.16>:
 .Loc.16():
- 7ac:	90 95       	com	r25
+ 80a:	90 95       	com	r25
 
-000007ae <.Loc.17>:
+0000080c <.Loc.17>:
 .Loc.17():
- 7ae:	bc 01       	movw	r22, r24
+ 80c:	bc 01       	movw	r22, r24
 
-000007b0 <.Loc.18>:
+0000080e <.Loc.18>:
 .Loc.18():
- 7b0:	cd 01       	movw	r24, r26
+ 80e:	cd 01       	movw	r24, r26
 
-000007b2 <.Loc.19>:
+00000810 <.Loc.19>:
 .Loc.19():
- 7b2:	08 95       	ret
+ 810:	08 95       	ret
 
-000007b4 <__udivmodsi4>:
+00000812 <__udivmodsi4>:
 L0^A():
- 7b4:	a1 e2       	ldi	r26, 0x21	; 33
+ 812:	a1 e2       	ldi	r26, 0x21	; 33
 
-000007b6 <.Loc.1>:
+00000814 <.Loc.1>:
 .Loc.1():
- 7b6:	1a 2e       	mov	r1, r26
+ 814:	1a 2e       	mov	r1, r26
 
-000007b8 <.Loc.2>:
+00000816 <.Loc.2>:
 .Loc.2():
- 7b8:	aa 1b       	sub	r26, r26
+ 816:	aa 1b       	sub	r26, r26
 
-000007ba <.Loc.3>:
+00000818 <.Loc.3>:
 .Loc.3():
- 7ba:	bb 1b       	sub	r27, r27
+ 818:	bb 1b       	sub	r27, r27
 
-000007bc <.Loc.4>:
+0000081a <.Loc.4>:
 .Loc.4():
- 7bc:	fd 01       	movw	r30, r26
+ 81a:	fd 01       	movw	r30, r26
 
-000007be <.Loc.5>:
+0000081c <.Loc.5>:
 .Loc.5():
- 7be:	0d c0       	rjmp	.+26     	; 0x7da <__udivmodsi4_ep>
+ 81c:	0d c0       	rjmp	.+26     	; 0x838 <__udivmodsi4_ep>
 
-000007c0 <__udivmodsi4_loop>:
+0000081e <__udivmodsi4_loop>:
 __udivmodsi4_loop():
- 7c0:	aa 1f       	adc	r26, r26
+ 81e:	aa 1f       	adc	r26, r26
 
-000007c2 <.Loc.7>:
+00000820 <.Loc.7>:
 .Loc.7():
- 7c2:	bb 1f       	adc	r27, r27
+ 820:	bb 1f       	adc	r27, r27
 
-000007c4 <.Loc.8>:
+00000822 <.Loc.8>:
 .Loc.8():
- 7c4:	ee 1f       	adc	r30, r30
+ 822:	ee 1f       	adc	r30, r30
 
-000007c6 <.Loc.9>:
+00000824 <.Loc.9>:
 .Loc.9():
- 7c6:	ff 1f       	adc	r31, r31
+ 824:	ff 1f       	adc	r31, r31
 
-000007c8 <.Loc.10>:
+00000826 <.Loc.10>:
 .Loc.10():
- 7c8:	a2 17       	cp	r26, r18
+ 826:	a2 17       	cp	r26, r18
 
-000007ca <.Loc.11>:
+00000828 <.Loc.11>:
 .Loc.11():
- 7ca:	b3 07       	cpc	r27, r19
+ 828:	b3 07       	cpc	r27, r19
 
-000007cc <.Loc.12>:
+0000082a <.Loc.12>:
 .Loc.12():
- 7cc:	e4 07       	cpc	r30, r20
+ 82a:	e4 07       	cpc	r30, r20
 
-000007ce <.Loc.13>:
+0000082c <.Loc.13>:
 .Loc.13():
- 7ce:	f5 07       	cpc	r31, r21
+ 82c:	f5 07       	cpc	r31, r21
 
-000007d0 <.Loc.14>:
+0000082e <.Loc.14>:
 .Loc.14():
- 7d0:	20 f0       	brcs	.+8      	; 0x7da <__udivmodsi4_ep>
+ 82e:	20 f0       	brcs	.+8      	; 0x838 <__udivmodsi4_ep>
 
-000007d2 <.Loc.15>:
+00000830 <.Loc.15>:
 .Loc.15():
- 7d2:	a2 1b       	sub	r26, r18
+ 830:	a2 1b       	sub	r26, r18
 
-000007d4 <.Loc.16>:
+00000832 <.Loc.16>:
 .Loc.16():
- 7d4:	b3 0b       	sbc	r27, r19
+ 832:	b3 0b       	sbc	r27, r19
 
-000007d6 <.Loc.17>:
+00000834 <.Loc.17>:
 .Loc.17():
- 7d6:	e4 0b       	sbc	r30, r20
+ 834:	e4 0b       	sbc	r30, r20
 
-000007d8 <.Loc.18>:
+00000836 <.Loc.18>:
 .Loc.18():
- 7d8:	f5 0b       	sbc	r31, r21
+ 836:	f5 0b       	sbc	r31, r21
 
-000007da <__udivmodsi4_ep>:
+00000838 <__udivmodsi4_ep>:
 __udivmodsi4_ep():
- 7da:	66 1f       	adc	r22, r22
+ 838:	66 1f       	adc	r22, r22
 
-000007dc <.Loc.20>:
+0000083a <.Loc.20>:
 .Loc.20():
- 7dc:	77 1f       	adc	r23, r23
+ 83a:	77 1f       	adc	r23, r23
 
-000007de <.Loc.21>:
+0000083c <.Loc.21>:
 .Loc.21():
- 7de:	88 1f       	adc	r24, r24
+ 83c:	88 1f       	adc	r24, r24
 
-000007e0 <.Loc.22>:
+0000083e <.Loc.22>:
 .Loc.22():
- 7e0:	99 1f       	adc	r25, r25
+ 83e:	99 1f       	adc	r25, r25
 
-000007e2 <.Loc.23>:
+00000840 <.Loc.23>:
 .Loc.23():
- 7e2:	1a 94       	dec	r1
+ 840:	1a 94       	dec	r1
 
-000007e4 <.Loc.24>:
+00000842 <.Loc.24>:
 .Loc.24():
- 7e4:	69 f7       	brne	.-38     	; 0x7c0 <__udivmodsi4_loop>
+ 842:	69 f7       	brne	.-38     	; 0x81e <__udivmodsi4_loop>
 
-000007e6 <.Loc.25>:
+00000844 <.Loc.25>:
 .Loc.25():
- 7e6:	60 95       	com	r22
+ 844:	60 95       	com	r22
 
-000007e8 <.Loc.26>:
+00000846 <.Loc.26>:
 .Loc.26():
- 7e8:	70 95       	com	r23
+ 846:	70 95       	com	r23
 
-000007ea <.Loc.27>:
+00000848 <.Loc.27>:
 .Loc.27():
- 7ea:	80 95       	com	r24
+ 848:	80 95       	com	r24
 
-000007ec <.Loc.28>:
+0000084a <.Loc.28>:
 .Loc.28():
- 7ec:	90 95       	com	r25
+ 84a:	90 95       	com	r25
 
-000007ee <.Loc.29>:
+0000084c <.Loc.29>:
 .Loc.29():
- 7ee:	9b 01       	movw	r18, r22
+ 84c:	9b 01       	movw	r18, r22
 
-000007f0 <.Loc.30>:
+0000084e <.Loc.30>:
 .Loc.30():
- 7f0:	ac 01       	movw	r20, r24
+ 84e:	ac 01       	movw	r20, r24
 
-000007f2 <.Loc.31>:
+00000850 <.Loc.31>:
 .Loc.31():
- 7f2:	bd 01       	movw	r22, r26
+ 850:	bd 01       	movw	r22, r26
 
-000007f4 <.Loc.32>:
+00000852 <.Loc.32>:
 .Loc.32():
- 7f4:	cf 01       	movw	r24, r30
+ 852:	cf 01       	movw	r24, r30
 
-000007f6 <.Loc.33>:
+00000854 <.Loc.33>:
 .Loc.33():
- 7f6:	08 95       	ret
+ 854:	08 95       	ret
 
-000007f8 <__muluhisi3>:
+00000856 <__muluhisi3>:
 L0^A():
- 7f8:	0e 94 b7 03 	call	0x76e	; 0x76e <__umulhisi3>
+ 856:	0e 94 e6 03 	call	0x7cc	; 0x7cc <__umulhisi3>
 
-000007fc <.Loc.1>:
+0000085a <.Loc.1>:
 .Loc.1():
- 7fc:	a5 9f       	mul	r26, r21
+ 85a:	a5 9f       	mul	r26, r21
 
-000007fe <.Loc.2>:
+0000085c <.Loc.2>:
 .Loc.2():
- 7fe:	90 0d       	add	r25, r0
+ 85c:	90 0d       	add	r25, r0
 
-00000800 <.Loc.3>:
+0000085e <.Loc.3>:
 .Loc.3():
- 800:	b4 9f       	mul	r27, r20
+ 85e:	b4 9f       	mul	r27, r20
 
-00000802 <.Loc.4>:
+00000860 <.Loc.4>:
 .Loc.4():
- 802:	90 0d       	add	r25, r0
+ 860:	90 0d       	add	r25, r0
 
-00000804 <.Loc.5>:
+00000862 <.Loc.5>:
 .Loc.5():
- 804:	a4 9f       	mul	r26, r20
+ 862:	a4 9f       	mul	r26, r20
 
-00000806 <.Loc.6>:
+00000864 <.Loc.6>:
 .Loc.6():
- 806:	80 0d       	add	r24, r0
+ 864:	80 0d       	add	r24, r0
 
-00000808 <.Loc.7>:
+00000866 <.Loc.7>:
 .Loc.7():
- 808:	91 1d       	adc	r25, r1
+ 866:	91 1d       	adc	r25, r1
 
-0000080a <.Loc.8>:
+00000868 <.Loc.8>:
 .Loc.8():
- 80a:	11 24       	eor	r1, r1
+ 868:	11 24       	eor	r1, r1
 
-0000080c <.Loc.9>:
+0000086a <.Loc.9>:
 .Loc.9():
- 80c:	08 95       	ret
+ 86a:	08 95       	ret
 
-0000080e <_exit>:
+0000086c <_exit>:
 L0^A():
- 80e:	f8 94       	cli
+ 86c:	f8 94       	cli
 
-00000810 <__stop_program>:
+0000086e <__stop_program>:
 __stop_program():
- 810:	ff cf       	rjmp	.-2      	; 0x810 <__stop_program>
+ 86e:	ff cf       	rjmp	.-2      	; 0x86e <__stop_program>

@@ -241,8 +241,10 @@ int main(void)
 
         heater_duty_cycle = calculate_heater_duty_cycle(heater_temperature_c, heater_temperature_setpoint_c, PROPORTIONAL_CONSTANT);
         //bsp_set_heater_duty_cycle(heater_duty_cycle);
-        bsp_set_heater_duty_cycle(50U);
+        bsp_set_heater_duty_cycle(10U);
         //bsp_turn_on_heater();
+
+        bsp_set_pump(PUMP_REVERSE, 100U);
 
         for (volatile uint32_t i = 0U; i < 100000U; i++) // 1s
         {

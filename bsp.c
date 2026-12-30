@@ -263,7 +263,9 @@ static void timer_config(void)
 {
     /* Configure TCA0 in single-slope PWM mode */
     TCA0.SINGLE.CTRLB = TCA_SINGLE_WGMODE_SINGLESLOPE_gc
-                      | TCA_SINGLE_CMP0EN_bm;
+                      | TCA_SINGLE_CMP0EN_bm
+                      | TCA_SINGLE_CMP1EN_bm
+                      | TCA_SINGLE_CMP2EN_bm;
 
     /* Configure PWM period */
     TCA0.SINGLE.PER = (uint16_t)TCA_PWM_PERIOD_VALUE;
@@ -376,14 +378,43 @@ void bsp_set_heater_duty_cycle(uint8_t duty_percent)
 
 void bsp_turn_off_pump(void)
 {
-    return; // ToDo
+    bsp_set_pump(PUMP_OFF, 0U);
 }
 
 void bsp_set_pump(pump_direction_t direction, uint8_t duty_percent)
 {
-    (void)direction; // ToDo
-    (void)duty_percent;
-    return;
+    uint32_t compare_value;
+
+    /* Limit duty cycle to 100% */
+    if (duty_percent > TCA_PWM_MAX_DUTY_PERCENT)
+    {
+        duty_percent = TCA_PWM_MAX_DUTY_PERCENT;
+    }
+
+    /* Calculate compare value */
+    compare_value = (TCA_PWM_PERIOD_TICKS * duty_percent) / 100U;
+
+    switch (direction)
+    {
+        case PUMP_FORWARD:
+        {
+            TCA0.SINGLE.CMP1BUF = (uint16_t)compare_value;
+            TCA0.SINGLE.CMP2BUF = 0U;
+            break;
+        }
+        case PUMP_REVERSE:
+        {
+            TCA0.SINGLE.CMP1BUF = 0U;
+            TCA0.SINGLE.CMP2BUF = (uint16_t)compare_value;
+            break;
+        }
+        default:
+        {
+            TCA0.SINGLE.CMP1BUF = 0U;
+            TCA0.SINGLE.CMP2BUF = 0U;
+            break;
+        }
+    }
 }
 
 bsp_status_t bsp_request_battery_voltage_sensor_measurement(void)

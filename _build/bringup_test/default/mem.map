@@ -29,9 +29,7 @@ Discarded input sections
  .text.bsp_turn_off_heater
                 0x00000000        0xa CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
  .text.bsp_turn_off_pump
-                0x00000000        0x2 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .text.bsp_set_pump
-                0x00000000        0x2 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x00000000        0xe CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
  .text.bsp_get_battery_voltage_hw_config
                 0x00000000        0x6 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
  .text.bsp_get_battery_temperature_hw_config
@@ -283,7 +281,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0x812
+.text           0x00000000      0x870
  *(.vectors)
  .vectors       0x00000000       0x7c C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
                 0x00000000                __vector_default
@@ -387,58 +385,61 @@ END GROUP
  .text.bsp_set_heater_duty_cycle
                 0x000001c8       0x28 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
                 0x000001c8                bsp_set_heater_duty_cycle
+ .text.bsp_set_pump
+                0x000001f0       0x56 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x000001f0                bsp_set_pump
  .text.bsp_request_battery_voltage_sensor_measurement
-                0x000001f0        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x000001f0                bsp_request_battery_voltage_sensor_measurement
+                0x00000246        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x00000246                bsp_request_battery_voltage_sensor_measurement
  .text.bsp_get_battery_voltage_sensor_measurement
-                0x000001f8       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x000001f8                bsp_get_battery_voltage_sensor_measurement
+                0x0000024e       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x0000024e                bsp_get_battery_voltage_sensor_measurement
  .text.bsp_request_battery_temperature_sensor_measurement
-                0x0000024c        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x0000024c                bsp_request_battery_temperature_sensor_measurement
+                0x000002a2        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x000002a2                bsp_request_battery_temperature_sensor_measurement
  .text.bsp_get_battery_temperature_sensor_measurement
-                0x00000254       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x00000254                bsp_get_battery_temperature_sensor_measurement
+                0x000002aa       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x000002aa                bsp_get_battery_temperature_sensor_measurement
  .text.bsp_request_heater_temperature_sensor_measurement
-                0x000002a8        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x000002a8                bsp_request_heater_temperature_sensor_measurement
+                0x000002fe        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x000002fe                bsp_request_heater_temperature_sensor_measurement
  .text.bsp_get_heater_temperature_sensor_measurement
-                0x000002b0       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x000002b0                bsp_get_heater_temperature_sensor_measurement
+                0x00000306       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x00000306                bsp_get_heater_temperature_sensor_measurement
  .text.bsp_request_heater_current_sensor_measurement
-                0x00000304        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x00000304                bsp_request_heater_current_sensor_measurement
+                0x0000035a        0x8 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x0000035a                bsp_request_heater_current_sensor_measurement
  .text.bsp_get_heater_current_sensor_measurement
-                0x0000030c       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x0000030c                bsp_get_heater_current_sensor_measurement
+                0x00000362       0x54 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x00000362                bsp_get_heater_current_sensor_measurement
  .text.bsp_get_heater_temperature_hw_config
-                0x00000360        0x6 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                0x00000360                bsp_get_heater_temperature_hw_config
+                0x000003b6        0x6 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x000003b6                bsp_get_heater_temperature_hw_config
  .text.voltage_to_temperature
-                0x00000366      0x150 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
-                0x00000366                voltage_to_temperature
+                0x000003bc      0x150 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+                0x000003bc                voltage_to_temperature
  .text.calculate_heater_duty_cycle
-                0x000004b6       0x5e CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
-                0x000004b6                calculate_heater_duty_cycle
- .text.main     0x00000514      0x25a CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
-                0x00000514                main
+                0x0000050c       0x5e CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+                0x0000050c                calculate_heater_duty_cycle
+ .text.main     0x0000056a      0x262 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+                0x0000056a                main
  .text.libgcc.mul
-                0x0000076e       0x1e C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_umulhisi3.o)
-                0x0000076e                __umulhisi3
+                0x000007cc       0x1e C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_umulhisi3.o)
+                0x000007cc                __umulhisi3
  .text.libgcc.div
-                0x0000078c       0x28 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_udivmodhi4.o)
-                0x0000078c                __udivmodhi4
+                0x000007ea       0x28 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_udivmodhi4.o)
+                0x000007ea                __udivmodhi4
  .text.libgcc.div
-                0x000007b4       0x44 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_udivmodsi4.o)
-                0x000007b4                __udivmodsi4
+                0x00000812       0x44 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_udivmodsi4.o)
+                0x00000812                __udivmodsi4
  .text.libgcc.mul
-                0x000007f8       0x16 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_muluhisi3.o)
-                0x000007f8                __muluhisi3
-                0x0000080e                        . = ALIGN (0x2)
+                0x00000856       0x16 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_muluhisi3.o)
+                0x00000856                __muluhisi3
+                0x0000086c                        . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x0000080e        0x0 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_exit.o)
-                0x0000080e                _exit
-                0x0000080e                exit
+ .fini9         0x0000086c        0x0 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_exit.o)
+                0x0000086c                _exit
+                0x0000086c                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -457,24 +458,24 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x0000080e        0x4 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_exit.o)
+ .fini0         0x0000086c        0x4 C:/Users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/../lib/gcc/avr/15.1.0/avrxmega3\libgcc.a(_exit.o)
  *(.fini0)
  *(.hightext)
  *(.hightext*)
  *(.progmemx.*)
-                0x00000812                        . = ALIGN (0x2)
+                0x00000870                        . = ALIGN (0x2)
  *(.jumptables)
  *(.jumptables*)
-                0x00000812                        _etext = .
+                0x00000870                        _etext = .
 
-.rodata         0x00008812       0x52 load address 0x00000812
+.rodata         0x00008870       0x52 load address 0x00000870
  *(.rodata)
  *(.rodata*)
  .rodata.ntc_10k_3950K_resistance_table_ohms
-                0x00008812       0x52 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                0x00008870       0x52 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
  *(.gnu.linkonce.r*)
 
-.data           0x00803800        0xc load address 0x00000864
+.data           0x00803800        0xc load address 0x000008c2
                 0x00803800                        PROVIDE (__data_start = .)
  *(.data)
  *(.data*)
@@ -523,8 +524,8 @@ END GROUP
                 0x0080381b                toggle
  *(COMMON)
                 0x0080381c                        PROVIDE (__bss_end = .)
-                0x00000864                        __data_load_start = LOADADDR (.data)
-                0x00000870                        __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x000008c2                        __data_load_start = LOADADDR (.data)
+                0x000008ce                        __data_load_end = (__data_load_start + SIZEOF (.data))
 
 .noinit         0x0080381c        0x0
                 [!provide]                        PROVIDE (__noinit_start = .)
@@ -608,40 +609,40 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x536c
+.debug_info     0x00000000     0x543b
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000     0x1ba2 C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
- .debug_info    0x00001ba2     0x315e CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_info    0x00004d00      0x66c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_info    0x00001ba2     0x31ce CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_info    0x00004d70      0x6cb CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
-.debug_abbrev   0x00000000     0x1fe2
+.debug_abbrev   0x00000000     0x1fd9
  *(.debug_abbrev)
  .debug_abbrev  0x00000000     0x1a26 C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
- .debug_abbrev  0x00001a26      0x380 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_abbrev  0x00001da6      0x23c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_abbrev  0x00001a26      0x377 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_abbrev  0x00001d9d      0x23c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
-.debug_line     0x00000000     0x16c7
+.debug_line     0x00000000     0x17da
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x151 C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
- .debug_line    0x00000151      0xda5 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_line    0x00000ef6      0x7d1 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_line    0x00000151      0xeb2 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_line    0x00001003      0x7d7 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
-.debug_frame    0x00000000      0x240
+.debug_frame    0x00000000      0x248
  *(.debug_frame)
- .debug_frame   0x00000000      0x1a4 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_frame   0x000001a4       0x9c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_frame   0x00000000      0x1ac CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_frame   0x000001ac       0x9c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
 .debug_str      0x00000000     0x6739
  *(.debug_str)
  .debug_str     0x00000000      0xb5b C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
  .debug_str     0x00000b5b     0x5bde CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
                                0x5d66 (size before relaxing)
- .debug_str     0x00006739      0x688 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_str     0x00006739      0x6c9 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
-.debug_loc      0x00000000      0xba5
+.debug_loc      0x00000000      0xc4f
  *(.debug_loc)
- .debug_loc     0x00000000      0x63f CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_loc     0x0000063f      0x566 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_loc     0x00000000      0x6e9 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_loc     0x000006e9      0x566 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
 .debug_macinfo
  *(.debug_macinfo)
