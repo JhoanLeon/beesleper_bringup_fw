@@ -1,5 +1,5 @@
 {
-    "version": "1.9",
+    "version": "1.10",
     "configurations": [
         {
             "name": "default",
@@ -7,7 +7,7 @@
             "device": "ATtiny1614",
             "imagePath": "./out/bringup_test/default.elf",
             "toolProperties": "default-tool-base",
-            "tool": "Simulator",
+            "tool": "Atmel-ICE",
             "packs": [
                 {
                     "name": "ATtiny_DFP",

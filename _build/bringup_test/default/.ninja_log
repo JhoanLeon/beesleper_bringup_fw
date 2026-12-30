@@ -1,4 +1,7 @@
 # ninja log v7
-18	95	8190826702110471	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
-96	283	8190826702885712	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6
-24	118	8190791208382380	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o	e817a3bae16ec678
+42	195	8203010452302830	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+234	687	8203021201007702	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	20e76d79cc9e4bc2
+31	233	8203021198980761	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o	e817a3bae16ec678
+80	223	8203036134641967	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o	176bf5630a178873
+68	249	8203036134531781	CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o	e817a3bae16ec678
+250	621	8203036136339429	C:/Users/jhoan/Projects/bringup_test/out/bringup_test/default.elf	f2106ab5d7e7aad6

@@ -63,7 +63,7 @@ typedef struct
     /* NTC voltage divider */
     uint32_t series_resistance_ohms;
     const uint16_t *ntc_resistance_table_ohms;
-    uint32_t ntc_resistance_table_size;
+    uint8_t ntc_resistance_table_size;
 
     /* ADC input voltage divider */
     uint32_t divider_top_resistance_ohms;
@@ -76,7 +76,7 @@ typedef struct
     uint16_t voltage_referece_mv;   
     uint32_t series_resistance_ohms;
     const uint16_t *ntc_resistance_table_ohms;
-    uint16_t ntc_resistance_table_size;
+    uint8_t ntc_resistance_table_size;
 
 } bsp_heater_temperature_hw_config_t;
 
@@ -96,7 +96,7 @@ typedef struct
 /* Exported functions --------------------------------------------------------*/
 
 /* Init */
-void bsp_init();
+void bsp_init(void);
 
 /* System time */
 system_ticks_t bsp_get_system_ticks(void);

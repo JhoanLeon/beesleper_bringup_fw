@@ -19,10 +19,10 @@
 
 typedef enum
 {
-    ADC_CHANNEL_BATTERY_VOLTAGE = ADC_MUXPOS_AIN4_gc,
-    ADC_CHANNEL_BATTERY_TEMPERATURE = ADC_MUXPOS_AIN5_gc,
-    ADC_CHANNEL_HEATER_TEMPERATURE = ADC_MUXPOS_AIN6_gc,
-    ADC_CHANNEL_HEATER_CURRENT = ADC_MUXPOS_AIN7_gc
+    ADC_CHANNEL_BATTERY_VOLTAGE = ADC_MUXPOS_AIN0_gc,
+    ADC_CHANNEL_BATTERY_TEMPERATURE = ADC_MUXPOS_AIN1_gc,
+    ADC_CHANNEL_HEATER_TEMPERATURE = ADC_MUXPOS_AIN2_gc,
+    ADC_CHANNEL_HEATER_CURRENT = ADC_MUXPOS_AIN3_gc
 
 } adc_channel_t;
 
@@ -49,7 +49,7 @@ typedef enum
 #define ADC_MAX_RESULT              (1023U) // 10-bit resolution
 
 /* PWM configuration */
-#define BSP_CLK_PER_HZ                 (3333333UL) // clock core 16MHz divide by 6
+#define BSP_CLK_PER_HZ                 (3333333UL) // clock core 20MHz divide by 6
 
 #define TCA_PWM_FREQUENCY_HZ           (100UL)
 #define TCA_PWM_PRESCALER              (64UL)
@@ -186,18 +186,18 @@ static void gpio_init(void)
 static void adc_init(void)
 {
     /* Configure ADC clock, reference and sampling capacitance */
-    ADC0.CTRLC = ADC_REFSEL_VDDREF_gc
+    ADC1.CTRLC = ADC_REFSEL_VDDREF_gc
                | ADC_PRESC_DIV2_gc
                | ADC_SAMPCAP_bm;
 
     /* Configure single-sample accumulation */
-    ADC0.CTRLB = ADC_SAMPNUM_ACC1_gc;
+    ADC1.CTRLB = ADC_SAMPNUM_ACC1_gc;
 
     /* Configure initial input channel */
-    ADC0.MUXPOS = ADC_MUXPOS_AIN4_gc;
+    ADC1.MUXPOS = ADC_CHANNEL_BATTERY_VOLTAGE;
 
     /* Enable ADC in 10-bit resolution mode */
-    ADC0.CTRLA = ADC_ENABLE_bm;
+    ADC1.CTRLA = ADC_ENABLE_bm;
 
     adc_conversion_in_progress = false;
 }
@@ -223,10 +223,10 @@ static bsp_status_t adc_start_conversion(adc_channel_t channel)
     }
 
     /* Select input channel */
-    ADC0.MUXPOS = (uint8_t)channel;
+    ADC1.MUXPOS = (uint8_t)channel;
 
     /* Start single conversion */
-    ADC0.COMMAND = ADC_STCONV_bm;
+    ADC1.COMMAND = ADC_STCONV_bm;
 
     adc_conversion_in_progress = true;
 
@@ -235,7 +235,7 @@ static bsp_status_t adc_start_conversion(adc_channel_t channel)
 
 static bool adc_is_conversion_complete(void)
 {
-    return ((ADC0.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
+    return ((ADC1.INTFLAGS & ADC_RESRDY_bm) != 0U); // the hardware sets RESRDY when the conversion finishes
 }
 
 static uint16_t adc_get_conversion_result(void)
@@ -243,7 +243,7 @@ static uint16_t adc_get_conversion_result(void)
     uint16_t result;
 
     /* Reading RES clears the RESRDY flag */
-    result = ADC0.RES;
+    result = ADC1.RES;
 
     adc_conversion_in_progress = false;
 

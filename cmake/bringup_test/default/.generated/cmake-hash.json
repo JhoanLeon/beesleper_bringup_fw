@@ -1,7 +1,9 @@
 {
     "hashFileVersion": "1.1.0",
-    "projectFileHash": "dc8b40cc1093cb72942dea124b0fbbb0061fcb76128dee2fc2e3b18bdae62973",
-    "cmakeFilesHash": "db311e52609b1f9a51f1d015e5f756e64573d0341e47084feba03586bbc99998",
-    "cmakerVersion": "6.0.1",
-    "workspacePath": "c:/users/jhoan/projects/bringup_test"
+    "projectFileHash": "5d5b832b945a51796556e8e057ee41c06f12ffcf2efd6db66d8f714e612bce87",
+    "cmakeFilesHash": "eb6d255ab366a7343ec1b277d943392e672495fc85737d0db275f17fec39b6c8",
+    "cmakerVersion": "7.1.0",
+    "workspacePath": "c:/users/jhoan/projects/bringup_test",
+    "toolchainPath": "c:/users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0",
+    "compilerPath": "c:/users/jhoan/.mplab/app-finder/apps/avr-gcc/v15.1.0/avr8-gnu-toolchain-win32_x86_64/bin/avr-gcc"
 }
