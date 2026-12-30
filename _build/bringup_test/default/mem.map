@@ -617,11 +617,11 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x592e
+.debug_info     0x00000000     0x5922
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000     0x1ba2 C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
- .debug_info    0x00001ba2     0x3689 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
- .debug_info    0x0000522b      0x703 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_info    0x00001ba2     0x3683 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+ .debug_info    0x00005225      0x6fd CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
 .debug_abbrev   0x00000000     0x1fd5
  *(.debug_abbrev)
@@ -640,12 +640,12 @@ END GROUP
  .debug_frame   0x00000000      0x1cc CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
  .debug_frame   0x000001cc       0x9c CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
-.debug_str      0x00000000     0x6a60
+.debug_str      0x00000000     0x6a4d
  *(.debug_str)
  .debug_str     0x00000000      0xb5b C:/Users/jhoan/.mchp_packs/Microchip/ATtiny_DFP/3.4.278/gcc/dev/attiny1614/avrxmega3/crtattiny1614.o
- .debug_str     0x00000b5b     0x5f05 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
-                               0x60c3 (size before relaxing)
- .debug_str     0x00006a60      0x702 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
+ .debug_str     0x00000b5b     0x5ef2 CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/bsp.c.o
+                               0x60b0 (size before relaxing)
+ .debug_str     0x00006a4d      0x6ef CMakeFiles/bringup_test_default_default_AVR_GCC_compile.dir/C_/Users/jhoan/Projects/bringup_test/main.c.o
 
 .debug_loc      0x00000000      0xcc0
  *(.debug_loc)

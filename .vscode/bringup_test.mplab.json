@@ -7,7 +7,7 @@
             "device": "ATtiny1614",
             "imagePath": "./out/bringup_test/default.elf",
             "toolProperties": "default-tool-base",
-            "tool": "Atmel-ICE",
+            "tool": "Simulator",
             "packs": [
                 {
                     "name": "ATtiny_DFP",

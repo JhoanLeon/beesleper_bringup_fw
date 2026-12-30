@@ -27,8 +27,7 @@ typedef enum
     BSP_STATUS_OK = 0U,
     BSP_STATUS_BUSY,
     BSP_STATUS_PENDING,
-    BSP_STATUS_ERROR,
-    BSP_STATUS_TIMEOUT
+    BSP_STATUS_ERROR
 } bsp_status_t;
 
 /* Pump values */
